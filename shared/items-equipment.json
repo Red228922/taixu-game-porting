@@ -1,0 +1,1703 @@
+{
+  "_meta": {
+    "project": "taixu-game",
+    "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+    "sourceSpaceVersion": "v43",
+    "exportVersion": "1.0.0",
+    "generatedAt": "2026-12-24",
+    "source": [
+      "client/src/game.ts",
+      "server/src/equipment.ts",
+      "server/src/aptitude.ts",
+      "server/src/duel.ts"
+    ],
+    "note": "道具/煉丹配方/裝備定義/鍛造/洗髓丹配方/切磋道具"
+  },
+  "items": {
+    "herb_lingcao": {
+      "id": "herb_lingcao",
+      "name": "靈草",
+      "kind": "herb",
+      "price": 6,
+      "desc": "蘊含微薄靈氣的常見靈草，煉丹基礎材料。"
+    },
+    "herb_zhuguo": {
+      "id": "herb_zhuguo",
+      "name": "朱果",
+      "kind": "herb",
+      "price": 25,
+      "desc": "赤紅如火的靈果，直接服用亦可增進修為。",
+      "use": {
+        "cultivation": 60
+      }
+    },
+    "herb_xuelian": {
+      "id": "herb_xuelian",
+      "name": "雪蓮",
+      "kind": "herb",
+      "price": 160,
+      "desc": "生於雪峰之巔，煉製高階丹藥的主藥。"
+    },
+    "herb_huolingzhi": {
+      "id": "herb_huolingzhi",
+      "name": "火靈芝",
+      "kind": "herb",
+      "price": 140,
+      "desc": "火屬性靈芝，藥性猛烈。"
+    },
+    "herb_longxian": {
+      "id": "herb_longxian",
+      "name": "龍涎草",
+      "kind": "herb",
+      "price": 400,
+      "desc": "傳說沾染龍涎而生的奇草，價值連城。"
+    },
+    "pill_juqi": {
+      "id": "pill_juqi",
+      "name": "聚氣丹",
+      "kind": "pill",
+      "price": 30,
+      "desc": "服用後修為大漲。",
+      "use": {
+        "cultivation": 150
+      }
+    },
+    "pill_huichun": {
+      "id": "pill_huichun",
+      "name": "回春丹",
+      "kind": "pill",
+      "price": 35,
+      "desc": "氣血全復；負傷休養中服用可提前再衝關。",
+      "use": {
+        "hp": 999999
+      }
+    },
+    "pill_ningshen": {
+      "id": "pill_ningshen",
+      "name": "凝神丹",
+      "kind": "pill",
+      "price": 60,
+      "desc": "凝神靜氣，心魔-15。",
+      "use": {
+        "heartDemon": -15
+      }
+    },
+    "pill_pojing": {
+      "id": "pill_pojing",
+      "name": "破境丹",
+      "kind": "pill",
+      "price": 320,
+      "desc": "下一次突破成功率 +15%。",
+      "use": {
+        "breakBuff": 15
+      }
+    },
+    "pill_hujie": {
+      "id": "pill_hujie",
+      "name": "護劫丹",
+      "kind": "pill",
+      "price": 550,
+      "desc": "下一次渡天劫成功率 +20%。",
+      "use": {
+        "tribBuff": 20
+      }
+    },
+    "pill_jiuzhuan": {
+      "id": "pill_jiuzhuan",
+      "name": "九轉金丹",
+      "kind": "pill",
+      "price": 4000,
+      "desc": "傳說中的仙丹，修為暴漲。",
+      "use": {
+        "cultivation": 20000
+      }
+    },
+    "pill_xisui": {
+      "id": "pill_xisui",
+      "name": "洗髓丹",
+      "kind": "pill",
+      "price": 800,
+      "desc": "珍稀丹藥，價格昂貴。服用前攤開成功率與風險：成功靈根升一階（最高雙靈根）或體質改善／凡體覺醒（最高純陽之體），一生成功次數有限，洗不到天靈根、先天道體以上；失敗重傷、心魔大增、修為折損，極低機率身死。",
+      "aptitudePill": true
+    },
+    "mat_yaodan": {
+      "id": "mat_yaodan",
+      "name": "妖丹",
+      "kind": "material",
+      "price": 40,
+      "desc": "妖獸內丹，煉丹鍛造皆可用。"
+    },
+    "mat_shougu": {
+      "id": "mat_shougu",
+      "name": "獸骨",
+      "kind": "material",
+      "price": 12,
+      "desc": "堅硬的妖獸骨骼，鍛造材料。"
+    },
+    "mat_xuantie": {
+      "id": "mat_xuantie",
+      "name": "玄鐵",
+      "kind": "material",
+      "price": 45,
+      "desc": "沉重堅硬的礦石，鍛造兵器的上佳材料。"
+    },
+    "mat_hanyu": {
+      "id": "mat_hanyu",
+      "name": "寒玉",
+      "kind": "material",
+      "price": 220,
+      "desc": "觸手冰涼的靈玉，煉器材料。"
+    },
+    "mat_longlin": {
+      "id": "mat_longlin",
+      "name": "龍鱗",
+      "kind": "material",
+      "price": 900,
+      "desc": "蛟龍之鱗，刀槍不入。"
+    },
+    "loot_pimao": {
+      "id": "loot_pimao",
+      "name": "妖獸皮毛",
+      "kind": "loot",
+      "price": 18,
+      "desc": "完整的妖獸皮毛，可賣給坊市。"
+    },
+    "loot_lingkuang": {
+      "id": "loot_lingkuang",
+      "name": "靈礦碎片",
+      "kind": "loot",
+      "price": 35,
+      "desc": "蘊含靈氣的礦石碎片。"
+    },
+    "loot_gudong": {
+      "id": "loot_gudong",
+      "name": "古修遺物",
+      "kind": "loot",
+      "price": 450,
+      "desc": "古修士遺留的器物，收藏家願出高價。"
+    },
+    "food_ganliang": {
+      "id": "food_ganliang",
+      "name": "乾糧",
+      "kind": "pill",
+      "price": 3,
+      "desc": "行走江湖的乾糧，服用恢復少許氣血。",
+      "use": {
+        "hp": 40
+      }
+    },
+    "item_pingan_jie": {
+      "id": "item_pingan_jie",
+      "name": "平安結",
+      "kind": "loot",
+      "price": 20,
+      "desc": "歲末平安夜限定紀念：紅繩編成的平安結，活動結束後仍保留，留作回憶。"
+    },
+    "item_pingan_guo": {
+      "id": "item_pingan_guo",
+      "name": "平安靈果",
+      "kind": "pill",
+      "price": 30,
+      "desc": "歲末平安夜限定：平安果樹結的靈果，服用心魔-10，活動結束後仍保留。",
+      "use": {
+        "heartDemon": -10
+      }
+    }
+  },
+  "recipes": [
+    {
+      "id": "r_juqi",
+      "name": "煉製聚氣丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_lingcao": 3
+      },
+      "outputItem": "pill_juqi",
+      "desc": "靈草×3 → 聚氣丹"
+    },
+    {
+      "id": "r_huichun",
+      "name": "煉製回春丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_lingcao": 2,
+        "herb_zhuguo": 1
+      },
+      "outputItem": "pill_huichun",
+      "desc": "靈草×2＋朱果×1 → 回春丹"
+    },
+    {
+      "id": "r_ningshen",
+      "name": "煉製凝神丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_xuelian": 1,
+        "herb_lingcao": 2
+      },
+      "outputItem": "pill_ningshen",
+      "desc": "雪蓮×1＋靈草×2 → 凝神丹"
+    },
+    {
+      "id": "r_pojing",
+      "name": "煉製破境丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_huolingzhi": 1,
+        "mat_yaodan": 1
+      },
+      "outputItem": "pill_pojing",
+      "desc": "火靈芝×1＋妖丹×1 → 破境丹"
+    },
+    {
+      "id": "r_hujie",
+      "name": "煉製護劫丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_longxian": 1,
+        "herb_xuelian": 1
+      },
+      "outputItem": "pill_hujie",
+      "desc": "龍涎草×1＋雪蓮×1 → 護劫丹"
+    },
+    {
+      "id": "r_jiuzhuan",
+      "name": "煉製九轉金丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_longxian": 2,
+        "mat_yaodan": 3,
+        "herb_huolingzhi": 1
+      },
+      "outputItem": "pill_jiuzhuan",
+      "desc": "龍涎草×2＋妖丹×3＋火靈芝×1 → 九轉金丹"
+    },
+    {
+      "id": "r_xisui",
+      "name": "煉製洗髓丹",
+      "facility": "alchemy",
+      "inputs": {
+        "herb_longxian": 1,
+        "herb_xuelian": 1,
+        "herb_huolingzhi": 1,
+        "mat_yaodan": 2
+      },
+      "outputItem": "pill_xisui",
+      "desc": "龍涎草×1＋雪蓮×1＋火靈芝×1＋妖丹×2 → 洗髓丹（珍稀，成功率較低，伺服器結算）"
+    },
+    {
+      "id": "forge_forge_iron_sword",
+      "name": "鍛造粗鐵劍",
+      "facility": "smithy",
+      "inputs": {
+        "mat_shougu": 2,
+        "loot_lingkuang": 1
+      },
+      "outputEquip": {
+        "id": "forge_iron_sword",
+        "name": "粗鐵劍",
+        "slot": "weapon",
+        "grade": "凡器",
+        "realmReq": 0,
+        "rarity": "常見",
+        "atk": 6,
+        "hp": 2,
+        "cultMul": 1,
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "鐵匠以獸骨與靈礦打成的入門劍，趁手耐用。",
+        "forge": {
+          "inputs": {
+            "mat_shougu": 2,
+            "loot_lingkuang": 1
+          }
+        }
+      },
+      "desc": "獸骨×2＋靈礦碎片×1 → 粗鐵劍（練氣期・凡器）"
+    },
+    {
+      "id": "forge_forge_hide_armor",
+      "name": "鍛造獸皮軟甲",
+      "facility": "smithy",
+      "inputs": {
+        "loot_pimao": 2,
+        "mat_shougu": 1
+      },
+      "outputEquip": {
+        "id": "forge_hide_armor",
+        "name": "獸皮軟甲",
+        "slot": "armor",
+        "grade": "凡器",
+        "realmReq": 0,
+        "rarity": "常見",
+        "atk": 1,
+        "hp": 28,
+        "cultMul": 1,
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "妖獸皮毛縫製的軟甲，輕便護身。",
+        "forge": {
+          "inputs": {
+            "loot_pimao": 2,
+            "mat_shougu": 1
+          }
+        }
+      },
+      "desc": "妖獸皮毛×2＋獸骨×1 → 獸皮軟甲（練氣期・凡器）"
+    },
+    {
+      "id": "forge_forge_wood_pendant",
+      "name": "鍛造木靈佩",
+      "facility": "smithy",
+      "inputs": {
+        "herb_lingcao": 5,
+        "herb_zhuguo": 1
+      },
+      "outputEquip": {
+        "id": "forge_wood_pendant",
+        "name": "木靈佩",
+        "slot": "accessory",
+        "grade": "凡器",
+        "realmReq": 0,
+        "rarity": "常見",
+        "atk": 3,
+        "hp": 12,
+        "cultMul": 1.03,
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "靈草汁浸養的木佩，吐納略順。",
+        "forge": {
+          "inputs": {
+            "herb_lingcao": 5,
+            "herb_zhuguo": 1
+          }
+        }
+      },
+      "desc": "靈草×5＋朱果×1 → 木靈佩（練氣期・凡器）"
+    },
+    {
+      "id": "forge_forge_spirit_orb",
+      "name": "鍛造聚靈珠",
+      "facility": "smithy",
+      "inputs": {
+        "mat_yaodan": 1,
+        "herb_lingcao": 3
+      },
+      "outputEquip": {
+        "id": "forge_spirit_orb",
+        "name": "聚靈珠",
+        "slot": "artifact",
+        "grade": "凡器",
+        "realmReq": 0,
+        "rarity": "常見",
+        "atk": 4,
+        "hp": 16,
+        "cultMul": 1.03,
+        "kind": "skill",
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "技能傷害類法寶，凝聚靈氣增幅法術。",
+        "forge": {
+          "inputs": {
+            "mat_yaodan": 1,
+            "herb_lingcao": 3
+          }
+        }
+      },
+      "desc": "妖丹×1＋靈草×3 → 聚靈珠（練氣期・凡器）"
+    },
+    {
+      "id": "forge_forge_qingfeng",
+      "name": "鍛造青鋒劍",
+      "facility": "smithy",
+      "inputs": {
+        "mat_xuantie": 2,
+        "mat_shougu": 1
+      },
+      "outputEquip": {
+        "id": "forge_qingfeng",
+        "name": "青鋒劍",
+        "slot": "weapon",
+        "grade": "靈器",
+        "realmReq": 1,
+        "rarity": "少見",
+        "atk": 16,
+        "hp": 6,
+        "cultMul": 1,
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "玄鐵鑄就的青鋒，築基修士的標配。",
+        "forge": {
+          "inputs": {
+            "mat_xuantie": 2,
+            "mat_shougu": 1
+          }
+        }
+      },
+      "desc": "玄鐵×2＋獸骨×1 → 青鋒劍（築基期・靈器）"
+    },
+    {
+      "id": "forge_forge_xuantie_armor",
+      "name": "鍛造玄鐵甲",
+      "facility": "smithy",
+      "inputs": {
+        "mat_xuantie": 2,
+        "loot_pimao": 2
+      },
+      "outputEquip": {
+        "id": "forge_xuantie_armor",
+        "name": "玄鐵甲",
+        "slot": "armor",
+        "grade": "靈器",
+        "realmReq": 1,
+        "rarity": "少見",
+        "atk": 4,
+        "hp": 79,
+        "cultMul": 1,
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "玄鐵片甲，刀槍難入。",
+        "forge": {
+          "inputs": {
+            "mat_xuantie": 2,
+            "loot_pimao": 2
+          }
+        }
+      },
+      "desc": "玄鐵×2＋妖獸皮毛×2 → 玄鐵甲（築基期・靈器）"
+    },
+    {
+      "id": "forge_forge_ningshen_pendant",
+      "name": "鍛造凝神玉佩",
+      "facility": "smithy",
+      "inputs": {
+        "mat_yaodan": 1,
+        "herb_zhuguo": 2
+      },
+      "outputEquip": {
+        "id": "forge_ningshen_pendant",
+        "name": "凝神玉佩",
+        "slot": "accessory",
+        "grade": "靈器",
+        "realmReq": 1,
+        "rarity": "少見",
+        "atk": 7,
+        "hp": 33,
+        "cultMul": 1.05,
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "凝神靜氣的玉佩，修煉事半功倍。",
+        "forge": {
+          "inputs": {
+            "mat_yaodan": 1,
+            "herb_zhuguo": 2
+          }
+        }
+      },
+      "desc": "妖丹×1＋朱果×2 → 凝神玉佩（築基期・靈器）"
+    },
+    {
+      "id": "forge_forge_pojun_seal",
+      "name": "鍛造破軍印",
+      "facility": "smithy",
+      "inputs": {
+        "mat_xuantie": 2,
+        "mat_yaodan": 1
+      },
+      "outputEquip": {
+        "id": "forge_pojun_seal",
+        "name": "破軍印",
+        "slot": "artifact",
+        "grade": "靈器",
+        "realmReq": 1,
+        "rarity": "少見",
+        "atk": 11,
+        "hp": 43,
+        "cultMul": 1.05,
+        "kind": "normal",
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "普通攻擊類法寶，印出如山，普攻沉重。",
+        "forge": {
+          "inputs": {
+            "mat_xuantie": 2,
+            "mat_yaodan": 1
+          }
+        }
+      },
+      "desc": "玄鐵×2＋妖丹×1 → 破軍印（築基期・靈器）"
+    },
+    {
+      "id": "forge_forge_hantie_blade",
+      "name": "鍛造寒鐵刀",
+      "facility": "smithy",
+      "inputs": {
+        "mat_xuantie": 3,
+        "mat_hanyu": 1
+      },
+      "outputEquip": {
+        "id": "forge_hantie_blade",
+        "name": "寒鐵刀",
+        "slot": "weapon",
+        "grade": "寶器",
+        "realmReq": 2,
+        "rarity": "稀有",
+        "atk": 45,
+        "hp": 18,
+        "cultMul": 1,
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "寒玉淬火的寶刀，刀光帶寒。",
+        "forge": {
+          "inputs": {
+            "mat_xuantie": 3,
+            "mat_hanyu": 1
+          }
+        }
+      },
+      "desc": "玄鐵×3＋寒玉×1 → 寒鐵刀（金丹期・寶器）"
+    },
+    {
+      "id": "forge_forge_yunwen_robe",
+      "name": "鍛造雲紋袍",
+      "facility": "smithy",
+      "inputs": {
+        "loot_pimao": 3,
+        "mat_hanyu": 1
+      },
+      "outputEquip": {
+        "id": "forge_yunwen_robe",
+        "name": "雲紋袍",
+        "slot": "armor",
+        "grade": "寶器",
+        "realmReq": 2,
+        "rarity": "稀有",
+        "atk": 10,
+        "hp": 221,
+        "cultMul": 1,
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "雲紋靈袍，護體兼聚靈。",
+        "forge": {
+          "inputs": {
+            "loot_pimao": 3,
+            "mat_hanyu": 1
+          }
+        }
+      },
+      "desc": "妖獸皮毛×3＋寒玉×1 → 雲紋袍（金丹期・寶器）"
+    },
+    {
+      "id": "forge_forge_hanyu_pendant",
+      "name": "鍛造寒玉佩",
+      "facility": "smithy",
+      "inputs": {
+        "mat_hanyu": 1,
+        "mat_yaodan": 1
+      },
+      "outputEquip": {
+        "id": "forge_hanyu_pendant",
+        "name": "寒玉佩",
+        "slot": "accessory",
+        "grade": "寶器",
+        "realmReq": 2,
+        "rarity": "稀有",
+        "atk": 20,
+        "hp": 93,
+        "cultMul": 1.08,
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "寒玉雕成的寶佩，心魔難侵、修煉加速。",
+        "forge": {
+          "inputs": {
+            "mat_hanyu": 1,
+            "mat_yaodan": 1
+          }
+        }
+      },
+      "desc": "寒玉×1＋妖丹×1 → 寒玉佩（金丹期・寶器）"
+    },
+    {
+      "id": "forge_forge_qiankun_ring",
+      "name": "鍛造乾坤圈",
+      "facility": "smithy",
+      "inputs": {
+        "mat_hanyu": 2,
+        "mat_yaodan": 2
+      },
+      "outputEquip": {
+        "id": "forge_qiankun_ring",
+        "name": "乾坤圈",
+        "slot": "artifact",
+        "grade": "寶器",
+        "realmReq": 2,
+        "rarity": "稀有",
+        "atk": 29,
+        "hp": 121,
+        "cultMul": 1.08,
+        "kind": "skill",
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "技能傷害類法寶，圈轉乾坤，法術威力大增。",
+        "forge": {
+          "inputs": {
+            "mat_hanyu": 2,
+            "mat_yaodan": 2
+          }
+        }
+      },
+      "desc": "寒玉×2＋妖丹×2 → 乾坤圈（金丹期・寶器）"
+    },
+    {
+      "id": "forge_forge_longlin_blade",
+      "name": "鍛造龍鱗刃",
+      "facility": "smithy",
+      "inputs": {
+        "mat_longlin": 1,
+        "mat_xuantie": 3
+      },
+      "outputEquip": {
+        "id": "forge_longlin_blade",
+        "name": "龍鱗刃",
+        "slot": "weapon",
+        "grade": "寶器",
+        "realmReq": 3,
+        "rarity": "稀有",
+        "atk": 90,
+        "hp": 37,
+        "cultMul": 1,
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "蛟龍逆鱗鍛成的利刃，元嬰修士亦珍視。",
+        "forge": {
+          "inputs": {
+            "mat_longlin": 1,
+            "mat_xuantie": 3
+          }
+        }
+      },
+      "desc": "龍鱗×1＋玄鐵×3 → 龍鱗刃（元嬰期・寶器）"
+    },
+    {
+      "id": "forge_forge_longlin_armor",
+      "name": "鍛造龍鱗甲",
+      "facility": "smithy",
+      "inputs": {
+        "mat_longlin": 1,
+        "loot_pimao": 3
+      },
+      "outputEquip": {
+        "id": "forge_longlin_armor",
+        "name": "龍鱗甲",
+        "slot": "armor",
+        "grade": "寶器",
+        "realmReq": 3,
+        "rarity": "稀有",
+        "atk": 20,
+        "hp": 459,
+        "cultMul": 1,
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "龍鱗綴成的寶甲，水火不侵。",
+        "forge": {
+          "inputs": {
+            "mat_longlin": 1,
+            "loot_pimao": 3
+          }
+        }
+      },
+      "desc": "龍鱗×1＋妖獸皮毛×3 → 龍鱗甲（元嬰期・寶器）"
+    },
+    {
+      "id": "forge_forge_bichen_bead",
+      "name": "鍛造避塵珠",
+      "facility": "smithy",
+      "inputs": {
+        "mat_hanyu": 2,
+        "herb_xuelian": 1
+      },
+      "outputEquip": {
+        "id": "forge_bichen_bead",
+        "name": "避塵珠",
+        "slot": "accessory",
+        "grade": "寶器",
+        "realmReq": 3,
+        "rarity": "稀有",
+        "atk": 41,
+        "hp": 193,
+        "cultMul": 1.09,
+        "iconVariant": 1,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "避塵清心的寶珠，靈氣自聚。",
+        "forge": {
+          "inputs": {
+            "mat_hanyu": 2,
+            "herb_xuelian": 1
+          }
+        }
+      },
+      "desc": "寒玉×2＋雪蓮×1 → 避塵珠（元嬰期・寶器）"
+    },
+    {
+      "id": "forge_forge_linglong_tower",
+      "name": "鍛造玲瓏塔",
+      "facility": "smithy",
+      "inputs": {
+        "mat_hanyu": 2,
+        "mat_longlin": 1
+      },
+      "outputEquip": {
+        "id": "forge_linglong_tower",
+        "name": "玲瓏塔",
+        "slot": "artifact",
+        "grade": "寶器",
+        "realmReq": 3,
+        "rarity": "稀有",
+        "atk": 59,
+        "hp": 253,
+        "cultMul": 1.09,
+        "kind": "normal",
+        "iconVariant": 0,
+        "source": "鐵匠鋪固定配方鍛造",
+        "desc": "普通攻擊類法寶，塔鎮山河，普攻如重錘。",
+        "forge": {
+          "inputs": {
+            "mat_hanyu": 2,
+            "mat_longlin": 1
+          }
+        }
+      },
+      "desc": "寒玉×2＋龍鱗×1 → 玲瓏塔（元嬰期・寶器）"
+    }
+  ],
+  "equipDefs": [
+    {
+      "id": "forge_iron_sword",
+      "name": "粗鐵劍",
+      "slot": "weapon",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 6,
+      "hp": 2,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "鐵匠以獸骨與靈礦打成的入門劍，趁手耐用。",
+      "forge": {
+        "inputs": {
+          "mat_shougu": 2,
+          "loot_lingkuang": 1
+        }
+      }
+    },
+    {
+      "id": "forge_hide_armor",
+      "name": "獸皮軟甲",
+      "slot": "armor",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 1,
+      "hp": 28,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "妖獸皮毛縫製的軟甲，輕便護身。",
+      "forge": {
+        "inputs": {
+          "loot_pimao": 2,
+          "mat_shougu": 1
+        }
+      }
+    },
+    {
+      "id": "forge_wood_pendant",
+      "name": "木靈佩",
+      "slot": "accessory",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 3,
+      "hp": 12,
+      "cultMul": 1.03,
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "靈草汁浸養的木佩，吐納略順。",
+      "forge": {
+        "inputs": {
+          "herb_lingcao": 5,
+          "herb_zhuguo": 1
+        }
+      }
+    },
+    {
+      "id": "forge_spirit_orb",
+      "name": "聚靈珠",
+      "slot": "artifact",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 4,
+      "hp": 16,
+      "cultMul": 1.03,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "技能傷害類法寶，凝聚靈氣增幅法術。",
+      "forge": {
+        "inputs": {
+          "mat_yaodan": 1,
+          "herb_lingcao": 3
+        }
+      }
+    },
+    {
+      "id": "forge_qingfeng",
+      "name": "青鋒劍",
+      "slot": "weapon",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 16,
+      "hp": 6,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "玄鐵鑄就的青鋒，築基修士的標配。",
+      "forge": {
+        "inputs": {
+          "mat_xuantie": 2,
+          "mat_shougu": 1
+        }
+      }
+    },
+    {
+      "id": "forge_xuantie_armor",
+      "name": "玄鐵甲",
+      "slot": "armor",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 4,
+      "hp": 79,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "玄鐵片甲，刀槍難入。",
+      "forge": {
+        "inputs": {
+          "mat_xuantie": 2,
+          "loot_pimao": 2
+        }
+      }
+    },
+    {
+      "id": "forge_ningshen_pendant",
+      "name": "凝神玉佩",
+      "slot": "accessory",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 7,
+      "hp": 33,
+      "cultMul": 1.05,
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "凝神靜氣的玉佩，修煉事半功倍。",
+      "forge": {
+        "inputs": {
+          "mat_yaodan": 1,
+          "herb_zhuguo": 2
+        }
+      }
+    },
+    {
+      "id": "forge_pojun_seal",
+      "name": "破軍印",
+      "slot": "artifact",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 11,
+      "hp": 43,
+      "cultMul": 1.05,
+      "kind": "normal",
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "普通攻擊類法寶，印出如山，普攻沉重。",
+      "forge": {
+        "inputs": {
+          "mat_xuantie": 2,
+          "mat_yaodan": 1
+        }
+      }
+    },
+    {
+      "id": "forge_hantie_blade",
+      "name": "寒鐵刀",
+      "slot": "weapon",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 45,
+      "hp": 18,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "寒玉淬火的寶刀，刀光帶寒。",
+      "forge": {
+        "inputs": {
+          "mat_xuantie": 3,
+          "mat_hanyu": 1
+        }
+      }
+    },
+    {
+      "id": "forge_yunwen_robe",
+      "name": "雲紋袍",
+      "slot": "armor",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 10,
+      "hp": 221,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "雲紋靈袍，護體兼聚靈。",
+      "forge": {
+        "inputs": {
+          "loot_pimao": 3,
+          "mat_hanyu": 1
+        }
+      }
+    },
+    {
+      "id": "forge_hanyu_pendant",
+      "name": "寒玉佩",
+      "slot": "accessory",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 20,
+      "hp": 93,
+      "cultMul": 1.08,
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "寒玉雕成的寶佩，心魔難侵、修煉加速。",
+      "forge": {
+        "inputs": {
+          "mat_hanyu": 1,
+          "mat_yaodan": 1
+        }
+      }
+    },
+    {
+      "id": "forge_qiankun_ring",
+      "name": "乾坤圈",
+      "slot": "artifact",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 29,
+      "hp": 121,
+      "cultMul": 1.08,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "技能傷害類法寶，圈轉乾坤，法術威力大增。",
+      "forge": {
+        "inputs": {
+          "mat_hanyu": 2,
+          "mat_yaodan": 2
+        }
+      }
+    },
+    {
+      "id": "forge_longlin_blade",
+      "name": "龍鱗刃",
+      "slot": "weapon",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 90,
+      "hp": 37,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "蛟龍逆鱗鍛成的利刃，元嬰修士亦珍視。",
+      "forge": {
+        "inputs": {
+          "mat_longlin": 1,
+          "mat_xuantie": 3
+        }
+      }
+    },
+    {
+      "id": "forge_longlin_armor",
+      "name": "龍鱗甲",
+      "slot": "armor",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 20,
+      "hp": 459,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "龍鱗綴成的寶甲，水火不侵。",
+      "forge": {
+        "inputs": {
+          "mat_longlin": 1,
+          "loot_pimao": 3
+        }
+      }
+    },
+    {
+      "id": "forge_bichen_bead",
+      "name": "避塵珠",
+      "slot": "accessory",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 41,
+      "hp": 193,
+      "cultMul": 1.09,
+      "iconVariant": 1,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "避塵清心的寶珠，靈氣自聚。",
+      "forge": {
+        "inputs": {
+          "mat_hanyu": 2,
+          "herb_xuelian": 1
+        }
+      }
+    },
+    {
+      "id": "forge_linglong_tower",
+      "name": "玲瓏塔",
+      "slot": "artifact",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 59,
+      "hp": 253,
+      "cultMul": 1.09,
+      "kind": "normal",
+      "iconVariant": 0,
+      "source": "鐵匠鋪固定配方鍛造",
+      "desc": "普通攻擊類法寶，塔鎮山河，普攻如重錘。",
+      "forge": {
+        "inputs": {
+          "mat_hanyu": 2,
+          "mat_longlin": 1
+        }
+      }
+    },
+    {
+      "id": "drop_qiushui",
+      "name": "秋水劍",
+      "slot": "weapon",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 7,
+      "hp": 3,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "劍光如秋水，江湖俠客的佩劍。"
+    },
+    {
+      "id": "drop_qingsi",
+      "name": "青絲軟甲",
+      "slot": "armor",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 1,
+      "hp": 32,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "青絲編織的軟甲，柔韌護身。"
+    },
+    {
+      "id": "drop_lingxi",
+      "name": "靈犀墜",
+      "slot": "accessory",
+      "grade": "凡器",
+      "realmReq": 0,
+      "rarity": "常見",
+      "atk": 3,
+      "hp": 13,
+      "cultMul": 1.03,
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "心有靈犀的玉墜，略增悟性與修煉。"
+    },
+    {
+      "id": "drop_hulu",
+      "name": "斬仙葫蘆",
+      "slot": "artifact",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 12,
+      "hp": 48,
+      "cultMul": 1.05,
+      "kind": "normal",
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "普通攻擊類法寶，葫蘆中藏一道劍氣，普攻凌厲。"
+    },
+    {
+      "id": "drop_liuyun_spear",
+      "name": "流雲槍",
+      "slot": "weapon",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 18,
+      "hp": 7,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "槍出如流雲，築基槍修的最愛。"
+    },
+    {
+      "id": "drop_bichen_robe",
+      "name": "避塵衣",
+      "slot": "armor",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 4,
+      "hp": 87,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "坊市輪換／歷練掉落",
+      "desc": "纖塵不染的靈衣，輕盈護體。"
+    },
+    {
+      "id": "drop_qingxin_bell",
+      "name": "清心鈴",
+      "slot": "accessory",
+      "grade": "靈器",
+      "realmReq": 1,
+      "rarity": "少見",
+      "atk": 8,
+      "hp": 37,
+      "cultMul": 1.05,
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "鈴聲清心，心魔退散。"
+    },
+    {
+      "id": "drop_hunyuan_umbrella",
+      "name": "混元傘",
+      "slot": "artifact",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 32,
+      "hp": 135,
+      "cultMul": 1.08,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "技能傷害類法寶，傘開混元，法術如雨。"
+    },
+    {
+      "id": "drop_pojun_halberd",
+      "name": "破軍戟",
+      "slot": "weapon",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 50,
+      "hp": 20,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "軍中大戟，煞氣逼人。"
+    },
+    {
+      "id": "drop_xuanwu_armor",
+      "name": "玄武重鎧",
+      "slot": "armor",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 11,
+      "hp": 245,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "仿玄武甲殼的重鎧，堅不可摧。"
+    },
+    {
+      "id": "drop_longwen_pendant",
+      "name": "龍紋玉佩",
+      "slot": "accessory",
+      "grade": "寶器",
+      "realmReq": 2,
+      "rarity": "稀有",
+      "atk": 22,
+      "hp": 103,
+      "cultMul": 1.08,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "龍紋寶佩，皇族與世家珍藏。"
+    },
+    {
+      "id": "drop_liekong_shuttle",
+      "name": "裂空梭",
+      "slot": "artifact",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 65,
+      "hp": 281,
+      "cultMul": 1.09,
+      "kind": "normal",
+      "iconVariant": 1,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "普通攻擊類法寶，梭裂長空，普攻破防。"
+    },
+    {
+      "id": "drop_jiaolong_sword",
+      "name": "蛟龍劍",
+      "slot": "weapon",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 100,
+      "hp": 41,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "蛟龍骨鑄劍，劍吟如龍。"
+    },
+    {
+      "id": "drop_xueyu_robe",
+      "name": "雪域天衣",
+      "slot": "armor",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 22,
+      "hp": 510,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "雪域冰蠶絲織就的天衣，寒暑不侵。"
+    },
+    {
+      "id": "drop_dinghai_bead",
+      "name": "定海珠",
+      "slot": "accessory",
+      "grade": "寶器",
+      "realmReq": 3,
+      "rarity": "稀有",
+      "atk": 45,
+      "hp": 214,
+      "cultMul": 1.09,
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "定海安神的寶珠，修煉加速。"
+    },
+    {
+      "id": "drop_zhaohun_banner",
+      "name": "招魂幡",
+      "slot": "artifact",
+      "grade": "寶器",
+      "realmReq": 4,
+      "rarity": "珍稀",
+      "atk": 131,
+      "hp": 584,
+      "cultMul": 1.1,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "技能傷害類法寶，幡動魂搖，法術詭譎。"
+    },
+    {
+      "id": "drop_zhenyue_seal",
+      "name": "鎮岳印",
+      "slot": "artifact",
+      "grade": "寶器",
+      "realmReq": 4,
+      "rarity": "珍稀",
+      "atk": 131,
+      "hp": 584,
+      "cultMul": 1.1,
+      "kind": "normal",
+      "iconVariant": 0,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "普通攻擊類法寶，一印鎮岳，普攻山崩。"
+    },
+    {
+      "id": "drop_tianlei_sword",
+      "name": "天雷劍",
+      "slot": "weapon",
+      "grade": "仙器",
+      "realmReq": 4,
+      "rarity": "珍稀",
+      "atk": 270,
+      "hp": 113,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "頂尖敵人掉落",
+      "desc": "引天雷淬鍊的仙劍，劍身雷紋流轉。"
+    },
+    {
+      "id": "drop_zixiao_robe",
+      "name": "紫霄仙衣",
+      "slot": "armor",
+      "grade": "仙器",
+      "realmReq": 4,
+      "rarity": "珍稀",
+      "atk": 59,
+      "hp": 1415,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "紫霄雲氣織就的仙衣。"
+    },
+    {
+      "id": "drop_taiyi_pendant",
+      "name": "太乙神佩",
+      "slot": "accessory",
+      "grade": "仙器",
+      "realmReq": 4,
+      "rarity": "珍稀",
+      "atk": 121,
+      "hp": 594,
+      "cultMul": 1.12,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "太乙神光凝成的仙佩。"
+    },
+    {
+      "id": "drop_hundun_orb",
+      "name": "混沌珠",
+      "slot": "artifact",
+      "grade": "仙器",
+      "realmReq": 5,
+      "rarity": "珍稀",
+      "atk": 354,
+      "hp": 1619,
+      "cultMul": 1.13,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "頂尖敵人掉落",
+      "desc": "技能傷害類仙器，混沌之力增幅萬法。"
+    },
+    {
+      "id": "drop_kaitian_axe",
+      "name": "開天斧",
+      "slot": "weapon",
+      "grade": "仙器",
+      "realmReq": 5,
+      "rarity": "珍稀",
+      "atk": 545,
+      "hp": 235,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "頂尖敵人掉落",
+      "desc": "仿開天神斧的仙器，一斧裂空。"
+    },
+    {
+      "id": "drop_xuanming_armor",
+      "name": "玄冥仙鎧",
+      "slot": "armor",
+      "grade": "仙器",
+      "realmReq": 5,
+      "rarity": "珍稀",
+      "atk": 120,
+      "hp": 2943,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "玄冥寒鐵鑄成的仙鎧。"
+    },
+    {
+      "id": "drop_zaohua_ring",
+      "name": "造化戒",
+      "slot": "accessory",
+      "grade": "仙器",
+      "realmReq": 5,
+      "rarity": "珍稀",
+      "atk": 245,
+      "hp": 1236,
+      "cultMul": 1.13,
+      "iconVariant": 1,
+      "source": "機緣事件／古修遺藏",
+      "desc": "奪造化的仙戒，修煉一日千里。"
+    },
+    {
+      "id": "drop_jiuxiao_tower",
+      "name": "九霄玲瓏塔",
+      "slot": "artifact",
+      "grade": "仙器",
+      "realmReq": 6,
+      "rarity": "傳說",
+      "atk": 715,
+      "hp": 3367,
+      "cultMul": 1.14,
+      "kind": "normal",
+      "iconVariant": 0,
+      "source": "頂尖敵人掉落",
+      "desc": "普通攻擊類仙器，九霄塔鎮，普攻滅世。"
+    },
+    {
+      "id": "drop_zhuxian_sword",
+      "name": "誅仙劍",
+      "slot": "weapon",
+      "grade": "仙器",
+      "realmReq": 6,
+      "rarity": "傳說",
+      "atk": 1101,
+      "hp": 490,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "頂尖敵人掉落",
+      "desc": "誅仙劍陣的仿品，殺氣沖霄。"
+    },
+    {
+      "id": "drop_hongmeng_robe",
+      "name": "鴻蒙道袍",
+      "slot": "armor",
+      "grade": "仙器",
+      "realmReq": 6,
+      "rarity": "傳說",
+      "atk": 242,
+      "hp": 6122,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "鴻蒙紫氣繚繞的道袍。"
+    },
+    {
+      "id": "drop_wuji_pendant",
+      "name": "無極玉珮",
+      "slot": "accessory",
+      "grade": "仙器",
+      "realmReq": 6,
+      "rarity": "傳說",
+      "atk": 495,
+      "hp": 2571,
+      "cultMul": 1.14,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "無極生太極的仙珮。"
+    },
+    {
+      "id": "drop_taiji_diagram",
+      "name": "太極圖",
+      "slot": "artifact",
+      "grade": "仙器",
+      "realmReq": 7,
+      "rarity": "傳說",
+      "atk": 1445,
+      "hp": 7004,
+      "cultMul": 1.16,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "頂尖敵人掉落",
+      "desc": "技能傷害類仙器，太極運轉，萬法歸一。"
+    },
+    {
+      "id": "drop_pangu_banner",
+      "name": "盤古幡",
+      "slot": "artifact",
+      "grade": "仙器",
+      "realmReq": 7,
+      "rarity": "傳說",
+      "atk": 1445,
+      "hp": 7004,
+      "cultMul": 1.16,
+      "kind": "normal",
+      "iconVariant": 1,
+      "source": "頂尖敵人掉落",
+      "desc": "普通攻擊類仙器，幡搖天地動。"
+    },
+    {
+      "id": "drop_xuanyuan_sword",
+      "name": "軒轅劍",
+      "slot": "weapon",
+      "grade": "仙器",
+      "realmReq": 7,
+      "rarity": "傳說",
+      "atk": 2223,
+      "hp": 1019,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "頂尖敵人掉落",
+      "desc": "人皇之劍的仿鑄，帝威浩蕩。"
+    },
+    {
+      "id": "drop_buzhou_armor",
+      "name": "不周仙鎧",
+      "slot": "armor",
+      "grade": "仙器",
+      "realmReq": 7,
+      "rarity": "傳說",
+      "atk": 489,
+      "hp": 12734,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "歷練敵人掉落／寶箱機緣",
+      "desc": "不周山石鑄成的仙鎧。"
+    },
+    {
+      "id": "drop_hetu_pendant",
+      "name": "河圖洛書佩",
+      "slot": "accessory",
+      "grade": "仙器",
+      "realmReq": 7,
+      "rarity": "傳說",
+      "atk": 1000,
+      "hp": 5348,
+      "cultMul": 1.16,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "河圖洛書紋路的仙佩，悟道加速。"
+    },
+    {
+      "id": "drop_donghuang_bell",
+      "name": "東皇鐘",
+      "slot": "artifact",
+      "grade": "仙器",
+      "realmReq": 8,
+      "rarity": "傳說",
+      "atk": 2919,
+      "hp": 14568,
+      "cultMul": 1.17,
+      "kind": "skill",
+      "iconVariant": 1,
+      "source": "頂尖敵人掉落",
+      "desc": "技能傷害類仙器，鐘聲鎮壓時空。"
+    },
+    {
+      "id": "drop_zhong_hammer",
+      "name": "混沌鐘錘",
+      "slot": "weapon",
+      "grade": "仙器",
+      "realmReq": 8,
+      "rarity": "傳說",
+      "atk": 4491,
+      "hp": 2119,
+      "cultMul": 1,
+      "iconVariant": 1,
+      "source": "頂尖敵人掉落",
+      "desc": "混沌鐘的錘柄所鑄，普攻如鐘鳴。"
+    },
+    {
+      "id": "drop_xingchen_robe",
+      "name": "星辰仙衣",
+      "slot": "armor",
+      "grade": "仙器",
+      "realmReq": 8,
+      "rarity": "傳說",
+      "atk": 988,
+      "hp": 26487,
+      "cultMul": 1,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "星辰之力織就的仙衣。"
+    },
+    {
+      "id": "drop_riyue_pendant",
+      "name": "日月同輝佩",
+      "slot": "accessory",
+      "grade": "仙器",
+      "realmReq": 8,
+      "rarity": "傳說",
+      "atk": 2021,
+      "hp": 11124,
+      "cultMul": 1.17,
+      "iconVariant": 0,
+      "source": "機緣事件／古修遺藏",
+      "desc": "日月同輝的仙佩，陰陽相濟。"
+    }
+  ],
+  "forgeDefIds": [
+    "forge_iron_sword",
+    "forge_hide_armor",
+    "forge_wood_pendant",
+    "forge_spirit_orb",
+    "forge_qingfeng",
+    "forge_xuantie_armor",
+    "forge_ningshen_pendant",
+    "forge_pojun_seal",
+    "forge_hantie_blade",
+    "forge_yunwen_robe",
+    "forge_hanyu_pendant",
+    "forge_qiankun_ring",
+    "forge_longlin_blade",
+    "forge_longlin_armor",
+    "forge_bichen_bead",
+    "forge_linglong_tower"
+  ],
+  "equipGrades": [
+    "凡器",
+    "靈器",
+    "寶器",
+    "仙器"
+  ],
+  "realmNames": [
+    "練氣",
+    "築基",
+    "金丹",
+    "元嬰",
+    "化神",
+    "煉虛",
+    "合體",
+    "大乘",
+    "渡劫",
+    "真仙"
+  ],
+  "xisuiRecipe": {
+    "herb_longxian": 1,
+    "herb_xuelian": 1,
+    "herb_huolingzhi": 1,
+    "mat_yaodan": 2
+  },
+  "xisuiPillId": "pill_xisui",
+  "duelItems": {
+    "pill_huichun": {
+      "name": "回春丹",
+      "hpFrac": 1,
+      "desc": "氣血全復"
+    },
+    "food_ganliang": {
+      "name": "乾糧",
+      "hpFlat": 40,
+      "desc": "氣血+40"
+    },
+    "pill_juqi": {
+      "name": "聚氣丹",
+      "mpFrac": 0.35,
+      "desc": "靈力+35%上限（切磋演武效果）"
+    },
+    "herb_zhuguo": {
+      "name": "朱果",
+      "mpFrac": 0.2,
+      "desc": "靈力+20%上限（切磋演武效果）"
+    }
+  },
+  "formulas": {
+    "catalogStats": "function catalogStats(slot, grade, realmReq, factor = 1) {\n  const g = (GRADE_MUL[grade] ?? 1) * factor, atkUnit = 9 * Math.pow(2.02, realmReq), hpUnit = 42 * Math.pow(2.08, realmReq), cult = slot === \"accessory\" || slot === \"artifact\" ? Math.round(Math.min(1.18, 1.035 + realmReq * 0.013 + (grade === \"\\u4ED9\\u5668\" ? 0.03 : grade === \"\\u5BF6\\u5668\" ? 0.015 : 0)) * 100) / 100 : 1;\n  switch (slot) {\n    case \"weapon\":\n      return { atk: Math.round(atkUnit * g), hp: Math.round(hpUnit * 0.08 * g), cultMul: 1 };\n    case \"armor\":\n      return { atk: Math.round(atkUnit * 0.22 * g), hp: Math.round(hpUnit * g), cultMul: 1 };\n    case \"accessory\":\n      return { atk: Math.round(atkUnit * 0.45 * g), hp: Math.round(hpUnit * 0.42 * g), cultMul: cult };\n    case \"artifact\":\n      return { atk: Math.round(atkUnit * 0.65 * g), hp: Math.round(hpUnit * 0.55 * g), cultMul: cult };\n  }\n}",
+    "equipRealmReq": "function equipRealmReq(eq) {\n  const catalog = (eq.defId ? EQUIP_DEF_BY_ID[eq.defId] : void 0) ?? (eq.name ? EQUIP_DEF_BY_NAME[eq.name] : void 0);\n  if (catalog)\n    return catalog.realmReq;\n  if (typeof eq.realmReq === \"number\" && Number.isFinite(eq.realmReq))\n    return Math.max(0, Math.min(9, Math.floor(eq.realmReq)));\n  return eq.grade === \"\\u4ED9\\u5668\" ? 4 : eq.grade === \"\\u5BF6\\u5668\" ? 2 : eq.grade === \"\\u9748\\u5668\" ? 1 : 0;\n}",
+    "artifactBonusMul": "function artifactBonusMul(grade) {\n  return grade === \"\\u4ED9\\u5668\" ? 1.65 : grade === \"\\u5BF6\\u5668\" ? 1.5 : grade === \"\\u9748\\u5668\" ? 1.32 : 1.18;\n}",
+    "crossRealmFactor": "function crossRealmFactor(realmReq, realmIdx) {\n  const diff = realmReq - realmIdx;\n  if (diff <= 0)\n    return 1;\n  if (diff === 1)\n    return 0.55;\n  if (diff === 2)\n    return 0.35;\n  return 0.2;\n}",
+    "effectiveEquipStats": "function effectiveEquipStats(eq, realmIdx) {\n  const realmReq = equipRealmReq(eq), diff = Math.max(0, realmReq - realmIdx), factor = crossRealmFactor(realmReq, realmIdx);\n  return {\n    atk: Math.round(eq.atk * factor),\n    hp: Math.round(eq.hp * factor),\n    cultMul: Math.round((1 + (Math.max(1, eq.cultMul) - 1) * factor) * 100) / 100,\n    kindMul: Math.round((1 + (artifactBonusMul(eq.grade) - 1) * factor) * 100) / 100,\n    factor,\n    diff\n  };\n}",
+    "backlashRisk": "function backlashRisk(args) {\n  const diff = Math.max(0, args.realmReq - args.realmIdx), factor = crossRealmFactor(args.realmReq, args.realmIdx);\n  if (diff === 0)\n    return { diff, factor, backlashChance: 0, deathChance: 0, hpLossPct: 0, heartDemonGain: 0 };\n  const base = diff === 1 ? { backlash: 18, death: 1, hp: 18, demon: 4 } : diff === 2 ? { backlash: 45, death: 6, hp: 32, demon: 8 } : diff === 3 ? { backlash: 70, death: 18, hp: 48, demon: 14 } : { backlash: 88, death: 35, hp: 65, demon: 20 }, demonMod = Math.min(10, Math.max(0, args.heartDemon ?? 0) / 10), karmaMod = Math.min(6, Math.max(0, args.karma ?? 0) / 25), hpFrac = args.hpFrac ?? 1, hpMod = hpFrac < 0.35 ? 10 : hpFrac < 0.6 ? 5 : 0, backlashChance = Math.min(95, Math.round(base.backlash + demonMod + karmaMod + hpMod)), deathChance = Math.min(backlashChance - 1, Math.round(base.death + demonMod * 0.5 + hpMod * 0.8));\n  return {\n    diff,\n    factor,\n    backlashChance,\n    deathChance: Math.max(diff >= 2 ? 2 : 1, deathChance),\n    hpLossPct: base.hp,\n    heartDemonGain: base.demon\n  };\n}",
+    "forgeSuccessRate": "function forgeSuccessRate(wu, realmReq) {\n  return Math.max(0.55, Math.min(0.97, 0.86 + wu / 600 - realmReq * 0.03));\n}",
+    "dropRealmCap": "function dropRealmCap(playerRealm, regionTier) {\n  return Math.max(0, Math.min(playerRealm + 1, regionTier + 1));\n}",
+    "pickDropDef": "function pickDropDef(tier, rand = Math.random, opts = {}) {\n  const softCap = opts.maxRealmReq ?? tier + 1, pool = EQUIP_DEFS.filter((d) => !d.forge && d.realmReq >= tier - 1), weighted = (pool.length > 0 ? pool : EQUIP_DEFS.filter((d) => !d.forge)).map((d) => {\n    const rarityW = d.rarity === \"\\u50B3\\u8AAA\" ? 0.25 : d.rarity === \"\\u73CD\\u7A00\" ? 0.5 : d.rarity === \"\\u7A00\\u6709\" ? 0.8 : d.rarity === \"\\u5C11\\u898B\" ? 1.1 : 1.4;\n    let tierW = d.realmReq === tier ? 1.6 : d.realmReq === tier + 1 ? 0.55 : 1;\n    if (opts.playerRealm !== void 0 && d.realmReq > opts.playerRealm)\n      tierW *= 0.15;\n    const excess = d.realmReq - softCap;\n    if (excess > 0)\n      tierW *= Math.pow(0.03, excess);\n    return { d, w: rarityW * tierW };\n  }), total = weighted.reduce((s, x) => s + x.w, 0);\n  let roll = rand() * total;\n  for (const x of weighted) {\n    roll -= x.w;\n    if (roll <= 0)\n      return x.d;\n  }\n  return weighted[weighted.length - 1].d;\n}",
+    "equipSellPrice": "function equipSellPrice(eq, realmIdx) {\n  const base = Math.round((eq.atk + eq.hp / 4) * 1.5) + 10;\n  return Math.max(1, Math.round(base * crossRealmFactor(equipRealmReq(eq), realmIdx)));\n}"
+  }
+}

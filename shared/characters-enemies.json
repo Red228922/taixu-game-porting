@@ -1,0 +1,1535 @@
+{
+  "_meta": {
+    "project": "taixu-game",
+    "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+    "sourceSpaceVersion": "v43",
+    "exportVersion": "1.0.0",
+    "generatedAt": "2026-12-24",
+    "source": [
+      "client/src/game.ts",
+      "server/src/sect-people.ts",
+      "server/src/reincarnation.ts",
+      "server/src/cultivation.ts"
+    ],
+    "note": "宗門/弟子名冊/頂尖敵人/歷練地點/敵人數值樣本表（enemyStatsFor 實際計算）"
+  },
+  "sects": {
+    "qingyun": {
+      "id": "qingyun",
+      "name": "青雲宗",
+      "style": "劍修",
+      "desc": "以劍入道的名門正派，青雲山巔劍氣沖霄。",
+      "cult": 1.05,
+      "facilities": [
+        "library",
+        "smithy",
+        "arena",
+        "disciples",
+        "tasks"
+      ],
+      "secretName": "青雲劍塚",
+      "secretDesc": "歷代劍修埋劍之地，劍意濃郁，入內修煉速度大增，偶有古劍認主。",
+      "trait": "試劍台・青雲劍意",
+      "traitDesc": "演武場苦練冷卻 3 分鐘、氣血損耗減半；內門／核心限定劍訣攻擊見長。",
+      "tradeoff": "重攻輕守：沒有丹房與藥園，丹藥全靠坊市買；限定心法不加氣血，歷練上繳一成半。",
+      "specialty": "arena",
+      "tax": 0.15,
+      "disciples": [
+        {
+          "name": "沈青崖",
+          "realm": "金丹三層",
+          "note": "大師兄，劍道天才，性情冷峻。"
+        },
+        {
+          "name": "陸小漁",
+          "realm": "築基七層",
+          "note": "活潑好動，最愛下山歷練。"
+        },
+        {
+          "name": "顧長風",
+          "realm": "築基二層",
+          "note": "與你同期入門，勤奮刻苦。"
+        }
+      ]
+    },
+    "danxia": {
+      "id": "danxia",
+      "name": "丹霞谷",
+      "style": "丹道",
+      "desc": "丹道聖地，藥香十里，谷中靈草遍地。",
+      "cult": 1,
+      "facilities": [
+        "library",
+        "alchemy",
+        "garden",
+        "disciples",
+        "tasks"
+      ],
+      "secretName": "藥谷洞天",
+      "secretDesc": "上古藥園所化的洞天福地，靈草生長極快，入內可採珍稀藥材。",
+      "trait": "藥園丹房・丹霞藥香",
+      "traitDesc": "丹房煉丹成功率 +8%（含洗髓丹）；藥園 6 分鐘一茬且產珍稀靈草。",
+      "tradeoff": "沒有鐵匠鋪與演武場：鍛造、苦練無門，戰力成長靠丹藥。",
+      "specialty": "alchemy",
+      "tax": 0.15,
+      "disciples": [
+        {
+          "name": "蘇晚晴",
+          "realm": "金丹一層",
+          "note": "丹道奇才，一手煉丹術出神入化。"
+        },
+        {
+          "name": "白小藥",
+          "realm": "築基五層",
+          "note": "藥園管事，認得天下靈草。"
+        },
+        {
+          "name": "程半夏",
+          "realm": "練氣九層",
+          "note": "與你同期，整日泡在丹房。"
+        }
+      ]
+    },
+    "xuantian": {
+      "id": "xuantian",
+      "name": "玄天門",
+      "style": "道法",
+      "desc": "傳承萬年的道門魁首，功法包羅萬象。",
+      "cult": 1.08,
+      "facilities": [
+        "library",
+        "alchemy",
+        "smithy",
+        "disciples",
+        "tasks"
+      ],
+      "secretName": "玄天秘境",
+      "secretDesc": "門中秘境，靈氣濃度是外界數倍，弟子輪流入內閉關。",
+      "trait": "護山大陣・道藏萬卷",
+      "traitDesc": "道藏最豐、修煉最快，藏經閣功法心法再九折，護山大陣護持山門。",
+      "tradeoff": "門規最嚴：歷練上繳二成；沒有演武場與藥園，丹藥與苦練靠坊市與歷練。",
+      "specialty": "library",
+      "tax": 0.2,
+      "disciples": [
+        {
+          "name": "玄機子",
+          "realm": "元嬰二層",
+          "note": "掌門親傳，深不可測。"
+        },
+        {
+          "name": "葉知秋",
+          "realm": "金丹五層",
+          "note": "道法精深，待人和善。"
+        },
+        {
+          "name": "林小滿",
+          "realm": "築基三層",
+          "note": "與你同期入門，悟性極佳。"
+        }
+      ]
+    },
+    "wanshou": {
+      "id": "wanshou",
+      "name": "萬獸山",
+      "style": "御獸鍛體",
+      "desc": "與妖獸為伴的豪邁宗門，鍛體煉器聞名。",
+      "cult": 0.98,
+      "facilities": [
+        "library",
+        "smithy",
+        "arena",
+        "disciples",
+        "tasks"
+      ],
+      "secretName": "萬獸窟",
+      "secretDesc": "妖獸巢穴改建的試煉之地，入內與妖獸搏殺，收穫素材豐富。",
+      "trait": "靈獸園・鍛體煉器",
+      "traitDesc": "鐵匠鋪鍛造成功率 +8%；限定心法氣血厚重，歷練只上繳一成。",
+      "tradeoff": "沒有丹房與藥園：丹藥全靠坊市買，修煉也較慢。",
+      "specialty": "smithy",
+      "tax": 0.1,
+      "disciples": [
+        {
+          "name": "熊大山",
+          "realm": "金丹二層",
+          "note": "力大無窮，坐騎是一頭裂地熊。"
+        },
+        {
+          "name": "花小蠻",
+          "realm": "築基八層",
+          "note": "御獸天才，百獸親近。"
+        },
+        {
+          "name": "石頭",
+          "realm": "練氣八層",
+          "note": "與你同期，皮糙肉厚。"
+        }
+      ]
+    },
+    "tianji": {
+      "id": "tianji",
+      "name": "天機閣",
+      "style": "卜算情報",
+      "desc": "知天下事的天機閣，情報與功法收藏天下第一。",
+      "cult": 1.02,
+      "facilities": [
+        "library",
+        "alchemy",
+        "disciples",
+        "tasks"
+      ],
+      "secretName": "天機棋局",
+      "secretDesc": "以天地為棋盤的玄妙空間，入內參悟，悟性大漲。",
+      "trait": "天機棋局・情報通天",
+      "traitDesc": "地區情報七折、範圍最廣，藏經閣收藏天下第一。",
+      "tradeoff": "沒有鐵匠鋪、藥園、演武場：設施最少，靠情報避險而非硬拚。",
+      "specialty": "library",
+      "tax": 0.15,
+      "disciples": [
+        {
+          "name": "諸葛明",
+          "realm": "金丹四層",
+          "note": "閣主之徒，算無遺策。"
+        },
+        {
+          "name": "柳如煙",
+          "realm": "築基六層",
+          "note": "情報網遍布天下。"
+        },
+        {
+          "name": "阿算",
+          "realm": "練氣七層",
+          "note": "與你同期，整日抱著算盤。"
+        }
+      ]
+    },
+    "alliance": {
+      "id": "alliance",
+      "name": "散修聯盟",
+      "style": "江湖互助",
+      "desc": "散修自發結成的聯盟，門檻低、來去自由，設施不如大宗門齊全，勝在無人管束。",
+      "cult": 1,
+      "facilities": [
+        "library",
+        "market",
+        "disciples",
+        "tasks"
+      ],
+      "secretName": null,
+      "secretDesc": "",
+      "trait": "江湖互助・來去自由",
+      "traitDesc": "坊市不加價，歷練只上繳半成，入盟門檻最低。",
+      "tradeoff": "只有藏經閣、弟子堂、任務堂，沒有秘境與專長功法。",
+      "specialty": "tasks",
+      "tax": 0.05,
+      "disciples": [
+        {
+          "name": "老江湖",
+          "realm": "築基九層",
+          "note": "聯盟執事，消息靈通。"
+        },
+        {
+          "name": "小辣椒",
+          "realm": "練氣八層",
+          "note": "熱心腸，愛打抱不平。"
+        }
+      ]
+    },
+    "founded": {
+      "id": "founded",
+      "name": "自建宗門",
+      "style": "開宗立派",
+      "desc": "你親手創立的宗門，設施與弟子皆由你經營。",
+      "cult": 1.05,
+      "facilities": [
+        "library",
+        "alchemy",
+        "smithy",
+        "garden",
+        "arena",
+        "disciples",
+        "tasks",
+        "secret"
+      ],
+      "secretName": "宗門秘境",
+      "secretDesc": "你開闢的修煉秘境，入內修煉速度大增。",
+      "trait": "開宗立派・自家山門",
+      "traitDesc": "設施與弟子皆由你經營：收供奉、升級山門、開收徒大典。",
+      "tradeoff": "沒有祖產：初期只有任務堂、弟子堂，其餘設施由宗主花靈石興建。",
+      "specialty": "",
+      "tax": 0,
+      "disciples": []
+    }
+  },
+  "disciplePools": {
+    "qingyun": [
+      {
+        "name": "沈青崖",
+        "realmIdx": 2,
+        "layer": 3,
+        "female": false,
+        "trait": "沉穩",
+        "note": "大師兄，劍道天才，性情冷峻。"
+      },
+      {
+        "name": "陸小漁",
+        "realmIdx": 1,
+        "layer": 7,
+        "female": true,
+        "trait": "機敏",
+        "note": "活潑好動，最愛下山歷練。"
+      },
+      {
+        "name": "顧長風",
+        "realmIdx": 1,
+        "layer": 2,
+        "female": false,
+        "trait": "勤勉",
+        "note": "與你同期入門，勤奮刻苦。"
+      },
+      {
+        "name": "白蘅",
+        "realmIdx": 2,
+        "layer": 1,
+        "female": true,
+        "trait": "悟道",
+        "note": "劍心澄澈，常在劍塚邊靜坐。"
+      },
+      {
+        "name": "江停雲",
+        "realmIdx": 1,
+        "layer": 9,
+        "female": false,
+        "trait": "豪爽",
+        "note": "嗜酒如命，劍法卻越醉越凌厲。"
+      },
+      {
+        "name": "蘇青鸞",
+        "realmIdx": 1,
+        "layer": 5,
+        "female": true,
+        "trait": "溫厚",
+        "note": "照顧新入門弟子如姐姐一般。"
+      },
+      {
+        "name": "韓鐵衣",
+        "realmIdx": 1,
+        "layer": 8,
+        "female": false,
+        "trait": "勤勉",
+        "note": "每日揮劍三千次，雷打不動。"
+      },
+      {
+        "name": "雲想容",
+        "realmIdx": 2,
+        "layer": 5,
+        "female": true,
+        "trait": "悟道",
+        "note": "青雲雙姝之一，劍意如雲卷雲舒。"
+      },
+      {
+        "name": "石敢當",
+        "realmIdx": 0,
+        "layer": 8,
+        "female": false,
+        "trait": "豪爽",
+        "note": "新入門的師弟，力氣大得驚人。"
+      },
+      {
+        "name": "林晚照",
+        "realmIdx": 0,
+        "layer": 6,
+        "female": true,
+        "trait": "機敏",
+        "note": "消息靈通，山門大小事都瞞不過她。"
+      },
+      {
+        "name": "謝無咎",
+        "realmIdx": 3,
+        "layer": 1,
+        "female": false,
+        "trait": "沉穩",
+        "note": "閉關多年的長老首徒，難得露面。"
+      },
+      {
+        "name": "阿箏",
+        "realmIdx": 0,
+        "layer": 4,
+        "female": true,
+        "trait": "溫厚",
+        "note": "最小的師妹，抱著木劍到處跑。"
+      }
+    ],
+    "danxia": [
+      {
+        "name": "蘇晚晴",
+        "realmIdx": 2,
+        "layer": 1,
+        "female": true,
+        "trait": "悟道",
+        "note": "丹道奇才，一手煉丹術出神入化。"
+      },
+      {
+        "name": "白小藥",
+        "realmIdx": 1,
+        "layer": 5,
+        "female": true,
+        "trait": "機敏",
+        "note": "藥園管事，認得天下靈草。"
+      },
+      {
+        "name": "程半夏",
+        "realmIdx": 0,
+        "layer": 9,
+        "female": false,
+        "trait": "勤勉",
+        "note": "與你同期，整日泡在丹房。"
+      },
+      {
+        "name": "花想容",
+        "realmIdx": 1,
+        "layer": 8,
+        "female": true,
+        "trait": "溫厚",
+        "note": "調香聖手，谷中處處是她的藥香。"
+      },
+      {
+        "name": "杜仲",
+        "realmIdx": 2,
+        "layer": 4,
+        "female": false,
+        "trait": "沉穩",
+        "note": "老成持重，煉丹從不出錯。"
+      },
+      {
+        "name": "辛夷",
+        "realmIdx": 1,
+        "layer": 3,
+        "female": true,
+        "trait": "機敏",
+        "note": "鬼點子多，總想改良丹方。"
+      },
+      {
+        "name": "甘草",
+        "realmIdx": 0,
+        "layer": 7,
+        "female": false,
+        "trait": "溫厚",
+        "note": "人如其名，誰有難處都幫一把。"
+      },
+      {
+        "name": "沈丹心",
+        "realmIdx": 3,
+        "layer": 2,
+        "female": true,
+        "trait": "悟道",
+        "note": "谷主親傳，丹火已臻化境。"
+      },
+      {
+        "name": "小茴香",
+        "realmIdx": 0,
+        "layer": 5,
+        "female": true,
+        "trait": "豪爽",
+        "note": "嗓門大，笑聲能傳遍藥谷。"
+      },
+      {
+        "name": "陸續斷",
+        "realmIdx": 1,
+        "layer": 6,
+        "female": false,
+        "trait": "勤勉",
+        "note": "專攻療傷丹，傷者見他如見救星。"
+      },
+      {
+        "name": "白芷",
+        "realmIdx": 1,
+        "layer": 2,
+        "female": true,
+        "trait": "沉穩",
+        "note": "做事一絲不苟，藥櫃從不亂。"
+      },
+      {
+        "name": "陳皮",
+        "realmIdx": 0,
+        "layer": 3,
+        "female": false,
+        "trait": "機敏",
+        "note": "新來的師弟，總把藥材認錯。"
+      }
+    ],
+    "xuantian": [
+      {
+        "name": "玄機子",
+        "realmIdx": 3,
+        "layer": 2,
+        "female": false,
+        "trait": "悟道",
+        "note": "掌門親傳，深不可測。"
+      },
+      {
+        "name": "葉知秋",
+        "realmIdx": 2,
+        "layer": 5,
+        "female": true,
+        "trait": "溫厚",
+        "note": "道法精深，待人和善。"
+      },
+      {
+        "name": "林小滿",
+        "realmIdx": 1,
+        "layer": 3,
+        "female": true,
+        "trait": "機敏",
+        "note": "與你同期入門，悟性極佳。"
+      },
+      {
+        "name": "張守一",
+        "realmIdx": 2,
+        "layer": 8,
+        "female": false,
+        "trait": "沉穩",
+        "note": "守經閣三十年，倒背如流。"
+      },
+      {
+        "name": "清虛子",
+        "realmIdx": 3,
+        "layer": 6,
+        "female": false,
+        "trait": "悟道",
+        "note": "常在雲海打坐，神龍見首不見尾。"
+      },
+      {
+        "name": "柳扶風",
+        "realmIdx": 1,
+        "layer": 7,
+        "female": true,
+        "trait": "豪爽",
+        "note": "符籙天才，行事風風火火。"
+      },
+      {
+        "name": "王重陽",
+        "realmIdx": 1,
+        "layer": 9,
+        "female": false,
+        "trait": "勤勉",
+        "note": "每日誦經百遍，道心堅定。"
+      },
+      {
+        "name": "蘇小小",
+        "realmIdx": 0,
+        "layer": 8,
+        "female": true,
+        "trait": "溫厚",
+        "note": "年紀最小，卻最得長輩疼愛。"
+      },
+      {
+        "name": "趙歸真",
+        "realmIdx": 2,
+        "layer": 2,
+        "female": false,
+        "trait": "機敏",
+        "note": "陣法造詣極深，善布迷陣。"
+      },
+      {
+        "name": "雲中子",
+        "realmIdx": 4,
+        "layer": 1,
+        "female": false,
+        "trait": "沉穩",
+        "note": "太上長老座下，輩分極高。"
+      },
+      {
+        "name": "阿蠻",
+        "realmIdx": 0,
+        "layer": 5,
+        "female": true,
+        "trait": "豪爽",
+        "note": "山下撿來的野丫頭，天賦異稟。"
+      },
+      {
+        "name": "李青蓮",
+        "realmIdx": 1,
+        "layer": 4,
+        "female": false,
+        "trait": "悟道",
+        "note": "愛詩愛酒，劍法飄逸如仙。"
+      }
+    ],
+    "wanshou": [
+      {
+        "name": "熊大山",
+        "realmIdx": 2,
+        "layer": 2,
+        "female": false,
+        "trait": "豪爽",
+        "note": "力大無窮，坐騎是一頭裂地熊。"
+      },
+      {
+        "name": "花小蠻",
+        "realmIdx": 1,
+        "layer": 8,
+        "female": true,
+        "trait": "機敏",
+        "note": "御獸天才，百獸親近。"
+      },
+      {
+        "name": "石頭",
+        "realmIdx": 0,
+        "layer": 8,
+        "female": false,
+        "trait": "勤勉",
+        "note": "與你同期，皮糙肉厚。"
+      },
+      {
+        "name": "虎妞",
+        "realmIdx": 1,
+        "layer": 6,
+        "female": true,
+        "trait": "豪爽",
+        "note": "養了一頭白虎當寵物，誰都不敢惹。"
+      },
+      {
+        "name": "猿通臂",
+        "realmIdx": 2,
+        "layer": 6,
+        "female": false,
+        "trait": "勤勉",
+        "note": "臂長過膝，鍛體功夫登峰造極。"
+      },
+      {
+        "name": "蛇姬",
+        "realmIdx": 2,
+        "layer": 1,
+        "female": true,
+        "trait": "機敏",
+        "note": "驅蛇如臂使指，笑裡藏鋒。"
+      },
+      {
+        "name": "牛大力",
+        "realmIdx": 1,
+        "layer": 4,
+        "female": false,
+        "trait": "溫厚",
+        "note": "老實巴交，力氣卻能倒拔垂楊柳。"
+      },
+      {
+        "name": "鷹眼",
+        "realmIdx": 1,
+        "layer": 9,
+        "female": false,
+        "trait": "沉穩",
+        "note": "目力驚人，百里外飛鳥難逃。"
+      },
+      {
+        "name": "小鹿",
+        "realmIdx": 0,
+        "layer": 6,
+        "female": true,
+        "trait": "溫厚",
+        "note": "與靈鹿形影不離，心地善良。"
+      },
+      {
+        "name": "豹子頭",
+        "realmIdx": 3,
+        "layer": 1,
+        "female": false,
+        "trait": "豪爽",
+        "note": "山主大弟子，性烈如火。"
+      },
+      {
+        "name": "龜丞相",
+        "realmIdx": 2,
+        "layer": 9,
+        "female": false,
+        "trait": "沉穩",
+        "note": "年紀最長，慢條斯理卻深不可測。"
+      },
+      {
+        "name": "阿豹",
+        "realmIdx": 0,
+        "layer": 4,
+        "female": false,
+        "trait": "機敏",
+        "note": "跑得比豹子還快的師弟。"
+      }
+    ],
+    "tianji": [
+      {
+        "name": "諸葛明",
+        "realmIdx": 2,
+        "layer": 4,
+        "female": false,
+        "trait": "悟道",
+        "note": "閣主之徒，算無遺策。"
+      },
+      {
+        "name": "柳如煙",
+        "realmIdx": 1,
+        "layer": 6,
+        "female": true,
+        "trait": "機敏",
+        "note": "情報網遍布天下。"
+      },
+      {
+        "name": "阿算",
+        "realmIdx": 0,
+        "layer": 7,
+        "female": false,
+        "trait": "勤勉",
+        "note": "與你同期，整日抱著算盤。"
+      },
+      {
+        "name": "司馬錯",
+        "realmIdx": 2,
+        "layer": 7,
+        "female": false,
+        "trait": "沉穩",
+        "note": "棋藝冠絕天機閣，落子無悔。"
+      },
+      {
+        "name": "上官婉兒",
+        "realmIdx": 1,
+        "layer": 9,
+        "female": true,
+        "trait": "悟道",
+        "note": "過目不忘，閣中典籍無所不覽。"
+      },
+      {
+        "name": "錢多多",
+        "realmIdx": 1,
+        "layer": 3,
+        "female": false,
+        "trait": "豪爽",
+        "note": "管著閣中帳目，出手闊綽。"
+      },
+      {
+        "name": "夜無眠",
+        "realmIdx": 2,
+        "layer": 2,
+        "female": true,
+        "trait": "機敏",
+        "note": "夜行者，消息總在深夜送到。"
+      },
+      {
+        "name": "白澤",
+        "realmIdx": 3,
+        "layer": 3,
+        "female": false,
+        "trait": "悟道",
+        "note": "通曉天下事，言談如天書。"
+      },
+      {
+        "name": "小算盤",
+        "realmIdx": 0,
+        "layer": 5,
+        "female": true,
+        "trait": "機敏",
+        "note": "阿算的妹妹，算得比哥哥還快。"
+      },
+      {
+        "name": "鐵口直斷",
+        "realmIdx": 1,
+        "layer": 8,
+        "female": false,
+        "trait": "豪爽",
+        "note": "鐵口神算，說話從不拐彎。"
+      },
+      {
+        "name": "沈星河",
+        "realmIdx": 1,
+        "layer": 5,
+        "female": true,
+        "trait": "沉穩",
+        "note": "夜觀星象，推演命數。"
+      },
+      {
+        "name": "阿瞞",
+        "realmIdx": 0,
+        "layer": 3,
+        "female": false,
+        "trait": "溫厚",
+        "note": "新來的雜役弟子，老實肯幹。"
+      }
+    ],
+    "alliance": [
+      {
+        "name": "老江湖",
+        "realmIdx": 1,
+        "layer": 9,
+        "female": false,
+        "trait": "沉穩",
+        "note": "聯盟執事，消息靈通。"
+      },
+      {
+        "name": "小辣椒",
+        "realmIdx": 0,
+        "layer": 8,
+        "female": true,
+        "trait": "豪爽",
+        "note": "熱心腸，愛打抱不平。"
+      },
+      {
+        "name": "獨行客",
+        "realmIdx": 2,
+        "layer": 3,
+        "female": false,
+        "trait": "沉穩",
+        "note": "來去無蹤，只在有難時現身。"
+      },
+      {
+        "name": "紅娘子",
+        "realmIdx": 1,
+        "layer": 7,
+        "female": true,
+        "trait": "機敏",
+        "note": "八面玲瓏，散修間人緣極好。"
+      },
+      {
+        "name": "鐵算盤",
+        "realmIdx": 1,
+        "layer": 2,
+        "female": false,
+        "trait": "勤勉",
+        "note": "聯盟帳房，一文錢都算得清。"
+      },
+      {
+        "name": "夜貓子",
+        "realmIdx": 0,
+        "layer": 9,
+        "female": true,
+        "trait": "機敏",
+        "note": "晝伏夜出，專探險地。"
+      },
+      {
+        "name": "大鬍子",
+        "realmIdx": 1,
+        "layer": 5,
+        "female": false,
+        "trait": "豪爽",
+        "note": "嗓門震天，酒量無人能敵。"
+      },
+      {
+        "name": "青衣客",
+        "realmIdx": 2,
+        "layer": 6,
+        "female": true,
+        "trait": "悟道",
+        "note": "劍法如水，散修中的傳奇。"
+      },
+      {
+        "name": "小乞丐",
+        "realmIdx": 0,
+        "layer": 4,
+        "female": false,
+        "trait": "溫厚",
+        "note": "聯盟收留的孤兒，知恩圖報。"
+      },
+      {
+        "name": "藥婆婆",
+        "realmIdx": 1,
+        "layer": 8,
+        "female": true,
+        "trait": "溫厚",
+        "note": "散修們的活菩薩，治病不收錢。"
+      }
+    ],
+    "founded": [
+      {
+        "name": "大弟子",
+        "realmIdx": 1,
+        "layer": 3,
+        "female": false,
+        "trait": "勤勉",
+        "note": "你收的第一個弟子，忠心耿耿。"
+      },
+      {
+        "name": "二弟子",
+        "realmIdx": 0,
+        "layer": 9,
+        "female": true,
+        "trait": "機敏",
+        "note": "聰明伶俐，總想偷懶耍滑。"
+      },
+      {
+        "name": "三弟子",
+        "realmIdx": 0,
+        "layer": 7,
+        "female": false,
+        "trait": "豪爽",
+        "note": "嗓門大，幹活也賣力。"
+      },
+      {
+        "name": "四弟子",
+        "realmIdx": 0,
+        "layer": 6,
+        "female": true,
+        "trait": "溫厚",
+        "note": "照顧師弟師妹如姐姐。"
+      },
+      {
+        "name": "五弟子",
+        "realmIdx": 0,
+        "layer": 5,
+        "female": false,
+        "trait": "沉穩",
+        "note": "話不多，做事卻最可靠。"
+      },
+      {
+        "name": "六弟子",
+        "realmIdx": 0,
+        "layer": 4,
+        "female": true,
+        "trait": "悟道",
+        "note": "悟性驚人，常有奇思妙想。"
+      },
+      {
+        "name": "七弟子",
+        "realmIdx": 0,
+        "layer": 3,
+        "female": false,
+        "trait": "機敏",
+        "note": "消息靈通，山下跑腿第一名。"
+      },
+      {
+        "name": "八弟子",
+        "realmIdx": 0,
+        "layer": 2,
+        "female": true,
+        "trait": "勤勉",
+        "note": "起得最早，睡得最晚。"
+      }
+    ]
+  },
+  "topEnemies": [
+    {
+      "id": "top_wolf_king",
+      "name": "青冥狼王",
+      "tier": 1,
+      "scale": 1.7,
+      "weakness": "火",
+      "locIds": [
+        "qingming"
+      ],
+      "dropDefId": "drop_hulu",
+      "dropClue": "傳聞狼王巢中藏有斬仙葫蘆",
+      "warning": "狼嚎震山，群狼俯首——狼王親至。"
+    },
+    {
+      "id": "top_water_lord",
+      "name": "碧波水君",
+      "tier": 2,
+      "scale": 1.8,
+      "weakness": "雷",
+      "locIds": [
+        "bibo"
+      ],
+      "dropDefId": "drop_hunyuan_umbrella",
+      "dropClue": "水君傘下混元氣流轉，似是混元傘",
+      "warning": "湖面無風起浪，水君踏浪而來。"
+    },
+    {
+      "id": "top_black_commander",
+      "name": "黑衣統領",
+      "tier": 2,
+      "scale": 1.8,
+      "weakness": "金",
+      "locIds": [
+        "tianjing"
+      ],
+      "dropDefId": "drop_pojun_halberd",
+      "dropClue": "統領手中破軍戟煞氣逼人",
+      "warning": "屋簷上黑影一閃，殺氣鎖定了你。"
+    },
+    {
+      "id": "top_bear_king",
+      "name": "裂地熊王",
+      "tier": 3,
+      "scale": 1.9,
+      "weakness": "木",
+      "locIds": [
+        "wanshoulin"
+      ],
+      "dropDefId": "drop_liekong_shuttle",
+      "dropClue": "熊王洞中曾有裂空梭的光芒",
+      "warning": "大地微震，裂地熊王人立而起。"
+    },
+    {
+      "id": "top_fire_lizard",
+      "name": "炎火蜥王",
+      "tier": 3,
+      "scale": 1.9,
+      "weakness": "水",
+      "locIds": [
+        "yanhuo"
+      ],
+      "dropDefId": "drop_jiaolong_sword",
+      "dropClue": "蜥王吞過蛟龍劍，劍身未熔",
+      "warning": "熱浪撲面，炎火蜥王自熔岩中抬頭。"
+    },
+    {
+      "id": "top_bandit_lord",
+      "name": "黑風寨主",
+      "tier": 4,
+      "scale": 2,
+      "weakness": "風",
+      "locIds": [
+        "heifeng"
+      ],
+      "dropDefId": "drop_tianlei_sword",
+      "dropClue": "寨主奪來的天雷劍雷紋流轉",
+      "warning": "黑風驟起，寨主提刀立於嶺上。"
+    },
+    {
+      "id": "top_ice_phoenix",
+      "name": "冰晶鳳王",
+      "tier": 4,
+      "scale": 2,
+      "weakness": "火",
+      "locIds": [
+        "xueyu"
+      ],
+      "dropDefId": "drop_zixiao_robe",
+      "dropClue": "鳳王羽下壓著紫霄仙衣",
+      "warning": "寒風如刀，冰晶鳳王展開雙翼。"
+    },
+    {
+      "id": "top_jiao_king",
+      "name": "雲夢蛟王",
+      "tier": 5,
+      "scale": 2.1,
+      "weakness": "雷",
+      "locIds": [
+        "yunmeng"
+      ],
+      "dropDefId": "drop_hundun_orb",
+      "dropClue": "蛟王口銜混沌珠，混沌氣瀰漫",
+      "warning": "大澤翻湧，雲夢蛟王破水而出。"
+    },
+    {
+      "id": "top_ghost_king",
+      "name": "幽冥鬼王",
+      "tier": 6,
+      "scale": 2.2,
+      "weakness": "光",
+      "locIds": [
+        "youming"
+      ],
+      "dropDefId": "drop_jiuxiao_tower",
+      "dropClue": "鬼王殿中九霄玲瓏塔鎮壓亡魂",
+      "warning": "陰風怒號，幽冥鬼王自殿中走出。"
+    },
+    {
+      "id": "top_dragon_soul",
+      "name": "真龍殘魂",
+      "tier": 7,
+      "scale": 2.3,
+      "weakness": "冰",
+      "locIds": [
+        "longyuan"
+      ],
+      "dropDefId": "drop_taiji_diagram",
+      "dropClue": "殘魂守著太極圖，陰陽二氣流轉",
+      "warning": "龍威如山，真龍殘魂睜開雙眼。"
+    },
+    {
+      "id": "top_blood_guardian",
+      "name": "血煞教護法",
+      "tier": 4,
+      "scale": 2,
+      "weakness": "木",
+      "locIds": [
+        "heifeng",
+        "youming"
+      ],
+      "dropDefId": "drop_zhaohun_banner",
+      "dropClue": "護法手中招魂幡陰氣森森",
+      "warning": "血霧瀰漫，血煞教護法攔住去路。"
+    },
+    {
+      "id": "top_puppet_king",
+      "name": "古戰傀儡王",
+      "tier": 5,
+      "scale": 2.1,
+      "weakness": "土",
+      "locIds": [
+        "youming",
+        "longyuan"
+      ],
+      "dropDefId": "drop_kaitian_axe",
+      "dropClue": "傀儡王核心旁插著開天斧",
+      "warning": "地面震動，古戰傀儡王緩緩站起。"
+    }
+  ],
+  "locations": [
+    {
+      "id": "qingming",
+      "name": "青冥山脈",
+      "x": 30,
+      "y": 42,
+      "danger": 1,
+      "tier": 0,
+      "known": true,
+      "intelPrice": 0,
+      "desc": "靈氣充沛的連綿山脈，低階妖獸出沒，適合新手歷練。",
+      "enemies": [
+        "青冥狼",
+        "鐵背熊",
+        "毒尾蠍",
+        "山魈"
+      ],
+      "loot": [
+        "herb_lingcao",
+        "mat_shougu",
+        "loot_pimao"
+      ]
+    },
+    {
+      "id": "bibo",
+      "name": "碧波澤國",
+      "x": 71,
+      "y": 39,
+      "danger": 2,
+      "tier": 1,
+      "known": true,
+      "intelPrice": 0,
+      "desc": "湖泊沼澤交錯，水系靈草豐富，亦有水妖潛伏。",
+      "enemies": [
+        "碧水蟒",
+        "沼澤巨鱷",
+        "水魅",
+        "鐵甲龜"
+      ],
+      "loot": [
+        "herb_lingcao",
+        "herb_zhuguo",
+        "mat_yaodan"
+      ]
+    },
+    {
+      "id": "tianjing",
+      "name": "帝都天京",
+      "x": 59,
+      "y": 63,
+      "danger": 1,
+      "tier": 0,
+      "known": true,
+      "intelPrice": 0,
+      "desc": "帝國都城，繁華熱鬧，坊市雲集，偶有機緣與紛爭。",
+      "enemies": [
+        "地痞修士",
+        "江湖惡霸",
+        "黑衣刺客"
+      ],
+      "loot": [
+        "loot_lingkuang",
+        "herb_zhuguo"
+      ]
+    },
+    {
+      "id": "wanshoulin",
+      "name": "萬獸林",
+      "x": 78,
+      "y": 26,
+      "danger": 3,
+      "tier": 1,
+      "known": true,
+      "intelPrice": 0,
+      "desc": "古木參天的原始森林，妖獸成群，素材豐富。",
+      "enemies": [
+        "裂地熊",
+        "疾風豹",
+        "人面蜘蛛",
+        "獨角犀"
+      ],
+      "loot": [
+        "mat_shougu",
+        "mat_yaodan",
+        "loot_pimao",
+        "herb_huolingzhi"
+      ]
+    },
+    {
+      "id": "yanhuo",
+      "name": "炎火荒原",
+      "x": 16,
+      "y": 68,
+      "danger": 4,
+      "tier": 2,
+      "known": false,
+      "intelPrice": 150,
+      "desc": "黃沙漫天的荒原，火靈芝與玄鐵礦脈藏於其中，酷熱難當。",
+      "enemies": [
+        "沙漠巨蠍",
+        "炎火蜥",
+        "沙暴獸",
+        "火鴉群"
+      ],
+      "loot": [
+        "herb_huolingzhi",
+        "mat_xuantie",
+        "loot_lingkuang"
+      ]
+    },
+    {
+      "id": "heifeng",
+      "name": "黑風嶺",
+      "x": 44,
+      "y": 30,
+      "danger": 4,
+      "tier": 2,
+      "known": false,
+      "intelPrice": 200,
+      "desc": "黑風常年不散的險嶺，邪修與強大妖獸盤踞。",
+      "enemies": [
+        "黑風寨主",
+        "噬魂鴉",
+        "血煞教徒",
+        "黑熊精"
+      ],
+      "loot": [
+        "mat_yaodan",
+        "loot_gudong",
+        "mat_hanyu"
+      ]
+    },
+    {
+      "id": "xueyu",
+      "name": "雪域天山",
+      "x": 20,
+      "y": 14,
+      "danger": 5,
+      "tier": 3,
+      "known": false,
+      "intelPrice": 350,
+      "desc": "終年積雪的天山，雪蓮與寒玉的產地，寒風如刀。",
+      "enemies": [
+        "雪域冰狼",
+        "寒冰巨猿",
+        "雪魅",
+        "冰晶鳳"
+      ],
+      "loot": [
+        "herb_xuelian",
+        "mat_hanyu",
+        "mat_yaodan"
+      ]
+    },
+    {
+      "id": "yunmeng",
+      "name": "雲夢大澤",
+      "x": 52,
+      "y": 66,
+      "danger": 5,
+      "tier": 3,
+      "known": false,
+      "intelPrice": 400,
+      "desc": "雲霧繚繞的大澤深處，傳說有龍涎草與蛟龍出沒。",
+      "enemies": [
+        "雲夢蛟",
+        "霧隱蛇",
+        "澤國水君",
+        "千年龜"
+      ],
+      "loot": [
+        "herb_longxian",
+        "mat_longlin",
+        "herb_zhuguo"
+      ]
+    },
+    {
+      "id": "youming",
+      "name": "幽冥古戰場",
+      "x": 84,
+      "y": 78,
+      "danger": 6,
+      "tier": 4,
+      "known": false,
+      "intelPrice": 600,
+      "desc": "上古大戰遺址，煞氣沖天，古修遺物與亡魂遍地。",
+      "enemies": [
+        "亡魂將軍",
+        "血煞魔",
+        "古戰傀儡",
+        "幽冥鬼王"
+      ],
+      "loot": [
+        "loot_gudong",
+        "mat_hanyu",
+        "mat_yaodan"
+      ]
+    },
+    {
+      "id": "longyuan",
+      "name": "龍淵海眼",
+      "x": 36,
+      "y": 90,
+      "danger": 8,
+      "tier": 6,
+      "known": false,
+      "intelPrice": 1200,
+      "desc": "深海之眼，龍族禁地，非大能者入之必死，亦藏無上機緣。",
+      "enemies": [
+        "深海蛟龍",
+        "龍淵守衛",
+        "海眼巨獸",
+        "真龍殘魂"
+      ],
+      "loot": [
+        "mat_longlin",
+        "herb_longxian",
+        "loot_gudong"
+      ]
+    }
+  ],
+  "enemyStatsSamples": [
+    {
+      "tier": 0,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 0,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 0,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 0,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 1,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 1,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 1,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 1,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 2,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 2,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 2,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 2,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 3,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 3,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 3,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 3,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 4,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 4,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 4,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 4,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 5,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 5,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 5,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 5,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 6,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 6,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 6,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 6,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 7,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 7,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 7,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 7,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 8,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 8,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 8,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 8,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 9,
+      "depth": 1,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 9,
+      "depth": 3,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 9,
+      "depth": 6,
+      "maxHp": null,
+      "atk": null
+    },
+    {
+      "tier": 9,
+      "depth": 10,
+      "maxHp": null,
+      "atk": null
+    }
+  ],
+  "formulas": {
+    "enemyStatsFor": "function enemyStatsFor(args) {\n  const tier = Math.max(0, Math.min(9, Math.floor(args.tier) || 0)), ramp = tier === 0 ? 0.72 : tier === 1 ? 0.88 : 1, expectedDanger = [1, 2.5, 4, 5, 6, 7, 8, 8, 8, 8][tier] ?? 8, dangerFactor = 1 + (Math.max(1, Math.min(10, args.danger)) - expectedDanger) * 0.06, depth = Math.max(0, Math.min(12, args.depth)), scale = Math.max(0.5, Math.min(3, args.scale ?? 1)), atkScale = args.top ? 1 + (scale - 1) * 0.55 : scale, maxHp = Math.round(240 * Math.pow(2.05, tier) * ramp * dangerFactor * (1 + depth * 0.012) * scale), atk = Math.round(25.5 * Math.pow(2.15, tier) * ramp * dangerFactor * (1 + depth * 0.008) * atkScale * (args.atkMul ?? 1));\n  return { maxHp: Math.max(1, maxHp), atk: Math.max(1, atk) };\n}",
+    "enemyPowerFor": "function enemyPowerFor(tier, maxHp, atk) {\n  return Math.round(atk * 6 + maxHp * 1.2 + Math.max(0, Math.min(9, tier)) * 500 + 40);\n}",
+    "fleeChanceFor": "function fleeChanceFor(args) {\n  const chance = 0.62 + Math.max(-3, Math.min(3, args.realmIdx - args.enemyTier)) * 0.09 + Math.max(0, Math.min(100, args.gen)) / 500 + Math.max(0, Math.min(100, args.yun)) / 600 - Math.max(0, Math.min(10, args.danger)) * 0.02 - (args.top ? 0.12 : 0) + Math.min(4, Math.max(0, args.attempts ?? 0)) * 0.06;\n  return Math.max(0.15, Math.min(0.92, chance));\n}",
+    "regionStoneBase": "function regionStoneBase(tier) {\n  return REGION_STONE_BASE[Math.max(0, Math.min(REGION_STONE_BASE.length - 1, tier))] ?? 22;\n}",
+    "regionStoneYield": "function regionStoneYield(loc, realmIdx) {\n  return Math.round(regionStoneBase(loc.tier) * (0.85 + loc.danger * 0.06) * overLevelFactor(realmIdx, loc.tier));\n}",
+    "overLevelFactor": "function overLevelFactor(realmIdx, tier) {\n  const diff = realmIdx - tier;\n  if (diff <= 1)\n    return 1;\n  return Math.max(0.1, Math.pow(0.5, diff - 1));\n}"
+  }
+}

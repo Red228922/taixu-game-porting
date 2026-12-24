@@ -1,0 +1,111 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798056915947,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798056915947,
+      "tag": "0002_game_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798057731451,
+      "tag": "0003_jade_ledger",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798058974754,
+      "tag": "0004_sect_offers",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798070417448,
+      "tag": "0005_breakthrough_market_sect_offers",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798074497946,
+      "tag": "0006_tribulation_formula_version_and_frozen_hp",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798076321598,
+      "tag": "0007_limited_event_claims",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798080664894,
+      "tag": "0008_reincarnation_and_hero_spirits",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798083964560,
+      "tag": "0009_duels_and_sect_decline_tracking",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798085709733,
+      "tag": "0010_free_rolls_per_life",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798089069981,
+      "tag": "0011_exploration_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798093970361,
+      "tag": "0012_tribulation_server_observed_presses",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798094739663,
+      "tag": "0013_opaque_handles_and_aptitude_opportunities",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1798096588070,
+      "tag": "0014_fate_manuals_sect_tasks_disciple_affinity",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1798098557361,
+      "tag": "0015_player_codex_record",
+      "breakpoints": true
+    }
+  ]
+}

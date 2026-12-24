@@ -1,0 +1,225 @@
+{
+  "_meta": {
+    "project": "taixu-game",
+    "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+    "sourceSpaceVersion": "v43",
+    "exportVersion": "1.0.0",
+    "generatedAt": "2026-12-24",
+    "note": "Base64 (76-col wrapped) lossless encoding of original bytes; decode and compare sha256 to restore. Originals not regenerated."
+  },
+  "assets": [
+    {
+      "fileName": "battle.webp",
+      "originalPath": "client/src/assets/battle.webp",
+      "base64Path": "assets/base64/battle.webp.b64",
+      "format": "webp/VP8X",
+      "width": 2288,
+      "height": 1088,
+      "sizeBytes": 1016400,
+      "sha256": "e1953f2cb8afdf603bd6eb13ca404aee8a02c2da95b1b6757e1c27d2c9645361",
+      "base64SizeBytes": 1373032,
+      "referencedIn": [
+        "client/src/tabs.tsx",
+        "client/src/duel.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "hero.webp",
+      "originalPath": "client/src/assets/hero.webp",
+      "base64Path": "assets/base64/hero.webp.b64",
+      "format": "webp/VP8X",
+      "width": 1408,
+      "height": 1760,
+      "sizeBytes": 879652,
+      "sha256": "46d8f16665c2b32e7931607a53a44d58913f2400292526b0a10f9e1bf747b80e",
+      "base64SizeBytes": 1188305,
+      "referencedIn": [
+        "client/src/App.tsx",
+        "client/src/tabs.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "icons-equipment-v2.webp",
+      "originalPath": "client/src/assets/icons-equipment-v2.webp",
+      "base64Path": "assets/base64/icons-equipment-v2.webp.b64",
+      "format": "webp/VP8X",
+      "width": 2048,
+      "height": 1024,
+      "sizeBytes": 621584,
+      "sha256": "ebdd749e3df256a8be8a2414cc8271fadc7925a6a4102c1c42c5c9b2a9c50ef9",
+      "base64SizeBytes": 839685,
+      "referencedIn": [
+        "DATA-PLAN.md",
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "icons-equipment.webp",
+      "originalPath": "client/src/assets/icons-equipment.webp",
+      "base64Path": "assets/base64/icons-equipment.webp.b64",
+      "format": "webp/VP8X",
+      "width": 1792,
+      "height": 1344,
+      "sizeBytes": 593974,
+      "sha256": "014069acb04560878dbe5ec7ba7fb3d596e0f900ac0b21409ff80a799975f2b8",
+      "base64SizeBytes": 802389,
+      "referencedIn": [],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "icons-items.webp",
+      "originalPath": "client/src/assets/icons-items.webp",
+      "base64Path": "assets/base64/icons-items.webp.b64",
+      "format": "webp/VP8X",
+      "width": 1760,
+      "height": 1408,
+      "sizeBytes": 567684,
+      "sha256": "88f305b9eab6d1d1c09436b7304184fb7add98ed7626854af267ba76ddce8670",
+      "base64SizeBytes": 766872,
+      "referencedIn": [
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "icons-skills-v2.webp",
+      "originalPath": "client/src/assets/icons-skills-v2.webp",
+      "base64Path": "assets/base64/icons-skills-v2.webp.b64",
+      "format": "webp/VP8X",
+      "width": 2240,
+      "height": 1120,
+      "sizeBytes": 871074,
+      "sha256": "d8bbc9003f597b85da6f83e48550140d5effd752037c9be9ba98f14c462d3e77",
+      "base64SizeBytes": 1176714,
+      "referencedIn": [
+        "DATA-PLAN.md",
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "icons-skills.webp",
+      "originalPath": "client/src/assets/icons-skills.webp",
+      "base64Path": "assets/base64/icons-skills.webp.b64",
+      "format": "webp/VP8X",
+      "width": 2352,
+      "height": 1008,
+      "sizeBytes": 818534,
+      "sha256": "0ddd5e779dbcfc2433c2eabb6059d7cf8e091d982293f49a62ed9b9de2a766ed",
+      "base64SizeBytes": 1105741,
+      "referencedIn": [
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "map.webp",
+      "originalPath": "client/src/assets/map.webp",
+      "base64Path": "assets/base64/map.webp.b64",
+      "format": "webp/VP8X",
+      "width": 1792,
+      "height": 1344,
+      "sizeBytes": 1170698,
+      "sha256": "7def6660292e64c964413b741780c7db7dab9a8c67ccc617e02c564454bb5142",
+      "base64SizeBytes": 1581471,
+      "referencedIn": [
+        "client/src/tabs.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "pingan-knot.webp",
+      "originalPath": "client/src/assets/pingan-knot.webp",
+      "base64Path": "assets/base64/pingan-knot.webp.b64",
+      "format": "webp/VP8",
+      "width": 256,
+      "height": 256,
+      "sizeBytes": 4776,
+      "sha256": "ceeeaa1b877b9253162182c834169846a3871a5024e9189e78976e9c9483e1dd",
+      "base64SizeBytes": 6452,
+      "referencedIn": [
+        "DATA-PLAN.md",
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "sect.webp",
+      "originalPath": "client/src/assets/sect.webp",
+      "base64Path": "assets/base64/sect.webp.b64",
+      "format": "webp/VP8X",
+      "width": 1792,
+      "height": 1344,
+      "sizeBytes": 1170300,
+      "sha256": "a5ab175642f32463b4c7738f82c6c010573ecb991afc0060b309cb5739bf591f",
+      "base64SizeBytes": 1580932,
+      "referencedIn": [
+        "client/src/tabs.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "spirit-stone.webp",
+      "originalPath": "client/src/assets/spirit-stone.webp",
+      "base64Path": "assets/base64/spirit-stone.webp.b64",
+      "format": "webp/VP8",
+      "width": 256,
+      "height": 256,
+      "sizeBytes": 5218,
+      "sha256": "d7383eeb9edfc8a987e6bfe322e9d5a66557f90703bcc1f72db512546a9150e2",
+      "base64SizeBytes": 7052,
+      "referencedIn": [
+        "DATA-PLAN.md",
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "tribulation.webp",
+      "originalPath": "client/src/assets/tribulation.webp",
+      "base64Path": "assets/base64/tribulation.webp.b64",
+      "format": "webp/VP8X",
+      "width": 2288,
+      "height": 1088,
+      "sizeBytes": 903638,
+      "sha256": "2875d378b808bf4b4f678c07e358cf0b9b2dab819cca2c0b28b1df31e75de577",
+      "base64SizeBytes": 1220706,
+      "referencedIn": [
+        "client/src/breakthrough.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "xisui-pill.webp",
+      "originalPath": "client/src/assets/xisui-pill.webp",
+      "base64Path": "assets/base64/xisui-pill.webp.b64",
+      "format": "webp/VP8",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 26568,
+      "sha256": "b05ebedb16eb526e01ee1b3308cd28b2ad4514be8f3e27999d3a6d3b3ce82a22",
+      "base64SizeBytes": 35891,
+      "referencedIn": [
+        "DATA-PLAN.md",
+        "client/src/icons.tsx"
+      ],
+      "decodeVerified": true
+    },
+    {
+      "fileName": "icon.png",
+      "originalPath": "icon.png",
+      "base64Path": "assets/base64/icon.png.b64",
+      "format": "png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 506936,
+      "sha256": "2bf56fe17f73f4990cd6b425a73edd2ea7e32c5e674b04ca996ce8e6716dc763",
+      "base64SizeBytes": 684810,
+      "referencedIn": [],
+      "decodeVerified": true
+    }
+  ]
+}

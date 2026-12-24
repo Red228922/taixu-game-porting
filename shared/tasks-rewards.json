@@ -1,0 +1,356 @@
+{
+  "_meta": {
+    "project": "taixu-game",
+    "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+    "sourceSpaceVersion": "v43",
+    "exportVersion": "1.0.0",
+    "generatedAt": "2026-12-24",
+    "source": [
+      "server/src/sect-tasks.ts",
+      "server/src/progression.ts",
+      "client/src/game.ts"
+    ],
+    "note": "宗門任務（15 分鐘輪換，附匯出當下起 4 個 bucket 實際任務與產生函數原文）/圖鑑與聲望里程碑/開宗條件"
+  },
+  "sectTaskBucketMs": 900000,
+  "sectTaskHuntGraceMs": 1800000,
+  "taskSamples": [
+    {
+      "bucket": 1997891,
+      "tasks": [
+        {
+          "key": "1997891:0",
+          "bucket": 1997891,
+          "kind": "hunt",
+          "title": "懸賞討伐：擊敗妖獸×3",
+          "desc": "接取後前往歷練擊敗妖獸，回任務堂結算。量力而為，敵不過就繞道。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 3,
+          "contrib": 29,
+          "stones": 340,
+          "reputation": 4,
+          "expiresAt": 1798102800000
+        },
+        {
+          "key": "1997891:1",
+          "bucket": 1997891,
+          "kind": "patrol",
+          "title": "巡山護陣：巡查山門大陣",
+          "desc": "巡查山門與護陣節點，耗氣血，可能撞見闖山妖獸另有收穫。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 16,
+          "stones": 110,
+          "reputation": 2,
+          "expiresAt": 1798102800000
+        },
+        {
+          "key": "1997891:2",
+          "bucket": 1997891,
+          "kind": "submit_pill",
+          "title": "上繳丹藥：凝神丹×3",
+          "desc": "丹房人手不足，徵集成品丹藥充實庫存。",
+          "itemId": "pill_ningshen",
+          "itemName": "凝神丹",
+          "need": 3,
+          "kills": 0,
+          "contrib": 21,
+          "stones": 328,
+          "reputation": 2,
+          "expiresAt": 1798102800000
+        },
+        {
+          "key": "1997891:3",
+          "bucket": 1997891,
+          "kind": "submit_material",
+          "title": "上繳素材：妖丹×3",
+          "desc": "宗門庫房急需此物，上繳後即結算獎勵。",
+          "itemId": "mat_yaodan",
+          "itemName": "妖丹",
+          "need": 3,
+          "kills": 0,
+          "contrib": 17,
+          "stones": 232,
+          "reputation": 2,
+          "expiresAt": 1798102800000
+        }
+      ]
+    },
+    {
+      "bucket": 1997892,
+      "tasks": [
+        {
+          "key": "1997892:0",
+          "bucket": 1997892,
+          "kind": "hunt",
+          "title": "懸賞討伐：擊敗妖獸×4",
+          "desc": "接取後前往歷練擊敗妖獸，回任務堂結算。量力而為，敵不過就繞道。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 4,
+          "contrib": 32,
+          "stones": 400,
+          "reputation": 4,
+          "expiresAt": 1798103700000
+        },
+        {
+          "key": "1997892:1",
+          "bucket": 1997892,
+          "kind": "patrol",
+          "title": "巡山護陣：巡查山門大陣",
+          "desc": "巡查山門與護陣節點，耗氣血，可能撞見闖山妖獸另有收穫。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 16,
+          "stones": 110,
+          "reputation": 2,
+          "expiresAt": 1798103700000
+        },
+        {
+          "key": "1997892:2",
+          "bucket": 1997892,
+          "kind": "mentor",
+          "title": "輔導弟子：指點同門修行",
+          "desc": "耗靈力指點弟子堂中的同門，教學相長，心境亦有所得。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 14,
+          "stones": 80,
+          "reputation": 3,
+          "expiresAt": 1798103700000
+        },
+        {
+          "key": "1997892:3",
+          "bucket": 1997892,
+          "kind": "submit_pill",
+          "title": "上繳丹藥：凝神丹×2",
+          "desc": "丹房人手不足，徵集成品丹藥充實庫存。",
+          "itemId": "pill_ningshen",
+          "itemName": "凝神丹",
+          "need": 2,
+          "kills": 0,
+          "contrib": 17,
+          "stones": 232,
+          "reputation": 2,
+          "expiresAt": 1798103700000
+        }
+      ]
+    },
+    {
+      "bucket": 1997893,
+      "tasks": [
+        {
+          "key": "1997893:0",
+          "bucket": 1997893,
+          "kind": "patrol",
+          "title": "巡山護陣：巡查山門大陣",
+          "desc": "巡查山門與護陣節點，耗氣血，可能撞見闖山妖獸另有收穫。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 16,
+          "stones": 110,
+          "reputation": 2,
+          "expiresAt": 1798104600000
+        },
+        {
+          "key": "1997893:1",
+          "bucket": 1997893,
+          "kind": "submit_material",
+          "title": "上繳素材：靈礦碎片×4",
+          "desc": "宗門庫房急需此物，上繳後即結算獎勵。",
+          "itemId": "loot_lingkuang",
+          "itemName": "靈礦碎片",
+          "need": 4,
+          "kills": 0,
+          "contrib": 18,
+          "stones": 264,
+          "reputation": 2,
+          "expiresAt": 1798104600000
+        },
+        {
+          "key": "1997893:2",
+          "bucket": 1997893,
+          "kind": "hunt",
+          "title": "懸賞討伐：擊敗妖獸×2",
+          "desc": "接取後前往歷練擊敗妖獸，回任務堂結算。量力而為，敵不過就繞道。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 2,
+          "contrib": 26,
+          "stones": 280,
+          "reputation": 4,
+          "expiresAt": 1798104600000
+        },
+        {
+          "key": "1997893:3",
+          "bucket": 1997893,
+          "kind": "mentor",
+          "title": "輔導弟子：指點同門修行",
+          "desc": "耗靈力指點弟子堂中的同門，教學相長，心境亦有所得。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 14,
+          "stones": 80,
+          "reputation": 3,
+          "expiresAt": 1798104600000
+        }
+      ]
+    },
+    {
+      "bucket": 1997894,
+      "tasks": [
+        {
+          "key": "1997894:0",
+          "bucket": 1997894,
+          "kind": "mentor",
+          "title": "輔導弟子：指點同門修行",
+          "desc": "耗靈力指點弟子堂中的同門，教學相長，心境亦有所得。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 14,
+          "stones": 80,
+          "reputation": 3,
+          "expiresAt": 1798105500000
+        },
+        {
+          "key": "1997894:1",
+          "bucket": 1997894,
+          "kind": "patrol",
+          "title": "巡山護陣：巡查山門大陣",
+          "desc": "巡查山門與護陣節點，耗氣血，可能撞見闖山妖獸另有收穫。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 0,
+          "contrib": 16,
+          "stones": 110,
+          "reputation": 2,
+          "expiresAt": 1798105500000
+        },
+        {
+          "key": "1997894:2",
+          "bucket": 1997894,
+          "kind": "submit_pill",
+          "title": "上繳丹藥：凝神丹×2",
+          "desc": "丹房人手不足，徵集成品丹藥充實庫存。",
+          "itemId": "pill_ningshen",
+          "itemName": "凝神丹",
+          "need": 2,
+          "kills": 0,
+          "contrib": 17,
+          "stones": 232,
+          "reputation": 2,
+          "expiresAt": 1798105500000
+        },
+        {
+          "key": "1997894:3",
+          "bucket": 1997894,
+          "kind": "hunt",
+          "title": "懸賞討伐：擊敗妖獸×3",
+          "desc": "接取後前往歷練擊敗妖獸，回任務堂結算。量力而為，敵不過就繞道。",
+          "itemId": "",
+          "itemName": "",
+          "need": 0,
+          "kills": 3,
+          "contrib": 29,
+          "stones": 340,
+          "reputation": 4,
+          "expiresAt": 1798105500000
+        }
+      ]
+    }
+  ],
+  "codexMilestones": [
+    {
+      "count": 30,
+      "title": "初窺門徑",
+      "cultMul": 1.005,
+      "luckMul": 1.01
+    },
+    {
+      "count": 75,
+      "title": "博聞強記",
+      "cultMul": 1.01,
+      "luckMul": 1.02
+    },
+    {
+      "count": 140,
+      "title": "江湖通曉",
+      "cultMul": 1.02,
+      "luckMul": 1.03
+    },
+    {
+      "count": 220,
+      "title": "萬法在胸",
+      "cultMul": 1.03,
+      "luckMul": 1.04
+    },
+    {
+      "count": 320,
+      "title": "太虛博覽",
+      "cultMul": 1.04,
+      "luckMul": 1.05
+    }
+  ],
+  "reputationMilestones": [
+    {
+      "rep": 20,
+      "title": "初露鋒芒",
+      "perk": "機緣+1%"
+    },
+    {
+      "rep": 50,
+      "title": "小有名氣",
+      "perk": "機緣+2%、收徒大典+1人"
+    },
+    {
+      "rep": 100,
+      "title": "名動一方",
+      "perk": "機緣+3%、弟子供奉+10%"
+    },
+    {
+      "rep": 200,
+      "title": "威震江湖",
+      "perk": "機緣+4%、收徒大典+2人、供奉+20%"
+    },
+    {
+      "rep": 400,
+      "title": "宗門柱石",
+      "perk": "機緣+5%、供奉+30%"
+    },
+    {
+      "rep": 800,
+      "title": "一代宗師",
+      "perk": "機緣+6%、收徒大典+3人、供奉+40%"
+    }
+  ],
+  "founding": {
+    "realmIdx": 2,
+    "reputation": 40,
+    "stonesReserve": 2000,
+    "followers": 3,
+    "needOfFour": 3,
+    "cost": 1500
+  },
+  "formulas": {
+    "sectTasksForBucket": "function sectTasksForBucket(bucket) {\n  const rand = rng(`sect-tasks:${bucket}`), kinds = [...KINDS];\n  for (let i = kinds.length - 1;i > 0; i--) {\n    const j = Math.floor(rand() * (i + 1));\n    [kinds[i], kinds[j]] = [kinds[j], kinds[i]];\n  }\n  const expiresAt = (bucket + 1) * 900000;\n  return kinds.slice(0, 4).map((kind, slot) => {\n    const base = {\n      key: `${bucket}:${slot}`,\n      bucket,\n      kind,\n      title: \"\",\n      desc: \"\",\n      itemId: \"\",\n      itemName: \"\",\n      need: 0,\n      kills: 0,\n      contrib: 14,\n      stones: 120,\n      reputation: 2,\n      expiresAt\n    };\n    if (kind === \"submit_material\" || kind === \"submit_pill\") {\n      const pool = kind === \"submit_material\" ? MATERIALS : PILLS, item = pool[Math.floor(rand() * pool.length)], need = item.n[0] + Math.floor(rand() * (item.n[1] - item.n[0] + 1)), worth = item.value * need;\n      return {\n        ...base,\n        title: kind === \"submit_material\" ? `\\u4E0A\\u7E73\\u7D20\\u6750\\uFF1A${item.name}\\xD7${need}` : `\\u4E0A\\u7E73\\u4E39\\u85E5\\uFF1A${item.name}\\xD7${need}`,\n        desc: kind === \"submit_material\" ? \"\\u5B97\\u9580\\u5EAB\\u623F\\u6025\\u9700\\u6B64\\u7269\\uFF0C\\u4E0A\\u7E73\\u5F8C\\u5373\\u7D50\\u7B97\\u734E\\u52F5\\u3002\" : \"\\u4E39\\u623F\\u4EBA\\u624B\\u4E0D\\u8DB3\\uFF0C\\u5FB5\\u96C6\\u6210\\u54C1\\u4E39\\u85E5\\u5145\\u5BE6\\u5EAB\\u5B58\\u3002\",\n        itemId: item.id,\n        itemName: item.name,\n        need,\n        contrib: Math.max(10, Math.min(34, Math.round(8 + worth / 14))),\n        stones: Math.round(worth * 1.6) + 40,\n        reputation: 2\n      };\n    }\n    if (kind === \"hunt\") {\n      const kills = 2 + Math.floor(rand() * 3);\n      return {\n        ...base,\n        title: `\\u61F8\\u8CDE\\u8A0E\\u4F10\\uFF1A\\u64CA\\u6557\\u5996\\u7378\\xD7${kills}`,\n        desc: \"\\u63A5\\u53D6\\u5F8C\\u524D\\u5F80\\u6B77\\u7DF4\\u64CA\\u6557\\u5996\\u7378\\uFF0C\\u56DE\\u4EFB\\u52D9\\u5802\\u7D50\\u7B97\\u3002\\u91CF\\u529B\\u800C\\u70BA\\uFF0C\\u6575\\u4E0D\\u904E\\u5C31\\u7E5E\\u9053\\u3002\",\n        kills,\n        contrib: 20 + kills * 3,\n        stones: 160 + kills * 60,\n        reputation: 4\n      };\n    }\n    if (kind === \"mentor\")\n      return {\n        ...base,\n        title: \"\\u8F14\\u5C0E\\u5F1F\\u5B50\\uFF1A\\u6307\\u9EDE\\u540C\\u9580\\u4FEE\\u884C\",\n        desc: \"\\u8017\\u9748\\u529B\\u6307\\u9EDE\\u5F1F\\u5B50\\u5802\\u4E2D\\u7684\\u540C\\u9580\\uFF0C\\u6559\\u5B78\\u76F8\\u9577\\uFF0C\\u5FC3\\u5883\\u4EA6\\u6709\\u6240\\u5F97\\u3002\",\n        contrib: 14,\n        stones: 80,\n        reputation: 3\n      };\n    return {\n      ...base,\n      title: \"\\u5DE1\\u5C71\\u8B77\\u9663\\uFF1A\\u5DE1\\u67E5\\u5C71\\u9580\\u5927\\u9663\",\n      desc: \"\\u5DE1\\u67E5\\u5C71\\u9580\\u8207\\u8B77\\u9663\\u7BC0\\u9EDE\\uFF0C\\u8017\\u6C23\\u8840\\uFF0C\\u53EF\\u80FD\\u649E\\u898B\\u95D6\\u5C71\\u5996\\u7378\\u53E6\\u6709\\u6536\\u7A6B\\u3002\",\n      contrib: 16,\n      stones: 110,\n      reputation: 2\n    };\n  });\n}",
+    "scaledTaskReward": "function scaledTaskReward(task, realmIdx) {\n  return {\n    contrib: task.contrib + realmIdx * 2,\n    stones: Math.round(task.stones * (1 + realmIdx * 0.9)),\n    reputation: task.reputation\n  };\n}",
+    "foundingStatus": "function foundingStatus(s) {\n  const followers = Math.floor((s.reputation ?? 0) / 10 + s.stats.kills / 8), items = {\n    realm: s.realmIdx >= FOUNDING.realmIdx,\n    reputation: (s.reputation ?? 0) >= FOUNDING.reputation,\n    stones: s.stones >= FOUNDING.stonesReserve,\n    followers: followers >= FOUNDING.followers\n  }, metCount = Object.values(items).filter(Boolean).length;\n  return {\n    followers,\n    items,\n    metCount,\n    costActual: Math.min(FOUNDING.cost, Math.max(0, Math.floor(s.stones))),\n    ready: !s.sectId && metCount >= FOUNDING.needOfFour\n  };\n}"
+  }
+}

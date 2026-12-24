@@ -1,0 +1,448 @@
+{
+  "_meta": {
+    "project": "taixu-game",
+    "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+    "sourceSpaceVersion": "v43",
+    "exportVersion": "1.0.0",
+    "generatedAt": "2026-12-24",
+    "source": [
+      "server/src/market.ts",
+      "server/src/pricing.ts",
+      "server/src/validate.ts",
+      "server/src/facilities.ts"
+    ],
+    "note": "坊市/價格表/價格倍率（含樣本計算值）/設施興建費用/地區"
+  },
+  "itemPrice": {
+    "herb_lingcao": 6,
+    "herb_zhuguo": 25,
+    "herb_xuelian": 160,
+    "herb_huolingzhi": 140,
+    "herb_longxian": 400,
+    "pill_juqi": 30,
+    "pill_huichun": 35,
+    "pill_ningshen": 60,
+    "pill_pojing": 320,
+    "pill_hujie": 550,
+    "pill_jiuzhuan": 4000,
+    "pill_xisui": 800,
+    "mat_yaodan": 40,
+    "mat_shougu": 12,
+    "mat_xuantie": 45,
+    "mat_hanyu": 220,
+    "mat_longlin": 900,
+    "loot_pimao": 18,
+    "loot_lingkuang": 35,
+    "loot_gudong": 450,
+    "food_ganliang": 3,
+    "item_pingan_jie": 20,
+    "item_pingan_guo": 30
+  },
+  "itemInfo": {
+    "herb_lingcao": {
+      "name": "靈草",
+      "price": 6,
+      "desc": "蘊含微薄靈氣的常見靈草，煉丹基礎材料。"
+    },
+    "herb_zhuguo": {
+      "name": "朱果",
+      "price": 25,
+      "desc": "赤紅如火的靈果，直接服用亦可增進修為。"
+    },
+    "herb_xuelian": {
+      "name": "雪蓮",
+      "price": 160,
+      "desc": "生於雪峰之巔，煉製高階丹藥的主藥。"
+    },
+    "herb_huolingzhi": {
+      "name": "火靈芝",
+      "price": 140,
+      "desc": "火屬性靈芝，藥性猛烈。"
+    },
+    "herb_longxian": {
+      "name": "龍涎草",
+      "price": 400,
+      "desc": "傳說沾染龍涎而生的奇草，價值連城。"
+    },
+    "pill_juqi": {
+      "name": "聚氣丹",
+      "price": 30,
+      "desc": "服用後修為大漲。"
+    },
+    "pill_huichun": {
+      "name": "回春丹",
+      "price": 35,
+      "desc": "恢復大量氣血。"
+    },
+    "pill_ningshen": {
+      "name": "凝神丹",
+      "price": 60,
+      "desc": "凝神靜氣，化解心魔。"
+    },
+    "pill_pojing": {
+      "name": "破境丹",
+      "price": 320,
+      "desc": "下一次突破成功率 +15%。"
+    },
+    "pill_hujie": {
+      "name": "護劫丹",
+      "price": 550,
+      "desc": "下一次渡天劫成功率 +20%。"
+    },
+    "pill_jiuzhuan": {
+      "name": "九轉金丹",
+      "price": 4000,
+      "desc": "傳說中的仙丹，修為暴漲。"
+    },
+    "pill_xisui": {
+      "name": "洗髓丹",
+      "price": 800,
+      "desc": "珍稀丹藥：服用前攤開成功率與風險，成功靈根升一階（最高雙靈根）或體質改善／凡體覺醒（最高純陽之體），一生成功次數有限，洗不到天靈根與先天道體以上；失敗重傷、心魔大增，極低機率身死。價格昂貴，坊市極少上架。"
+    },
+    "mat_yaodan": {
+      "name": "妖丹",
+      "price": 40,
+      "desc": "妖獸內丹，煉丹鍛造皆可用。"
+    },
+    "mat_shougu": {
+      "name": "獸骨",
+      "price": 12,
+      "desc": "堅硬的妖獸骨骼，鍛造材料。"
+    },
+    "mat_xuantie": {
+      "name": "玄鐵",
+      "price": 45,
+      "desc": "沉重堅硬的礦石，鍛造兵器的上佳材料。"
+    },
+    "mat_hanyu": {
+      "name": "寒玉",
+      "price": 220,
+      "desc": "觸手冰涼的靈玉，煉器材料。"
+    },
+    "mat_longlin": {
+      "name": "龍鱗",
+      "price": 900,
+      "desc": "蛟龍之鱗，刀槍不入。"
+    },
+    "loot_pimao": {
+      "name": "妖獸皮毛",
+      "price": 18,
+      "desc": "完整的妖獸皮毛，可賣給坊市。"
+    },
+    "loot_lingkuang": {
+      "name": "靈礦碎片",
+      "price": 35,
+      "desc": "蘊含靈氣的礦石碎片。"
+    },
+    "loot_gudong": {
+      "name": "古修遺物",
+      "price": 450,
+      "desc": "古修士遺留的器物，收藏家願出高價。"
+    },
+    "food_ganliang": {
+      "name": "乾糧",
+      "price": 3,
+      "desc": "行走江湖的乾糧，服用恢復少許氣血。"
+    }
+  },
+  "techniqueInfo": {
+    "t_huoqiu": {
+      "name": "火球術",
+      "price": 60,
+      "realmReq": 0,
+      "desc": "最基礎的火系法術，勝在穩定。"
+    },
+    "t_shuiren": {
+      "name": "水刃術",
+      "price": 60,
+      "realmReq": 0,
+      "desc": "凝水成刃，無孔不入。"
+    },
+    "t_tengman": {
+      "name": "藤蔓纏繞",
+      "price": 120,
+      "realmReq": 0,
+      "desc": "藤蔓束縛敵人，持續造成傷害。"
+    },
+    "t_huichun": {
+      "name": "回春訣",
+      "price": 150,
+      "realmReq": 0,
+      "desc": "運轉木系靈氣，恢復自身氣血。"
+    },
+    "t_jingang": {
+      "name": "金剛護體",
+      "price": 150,
+      "realmReq": 0,
+      "desc": "靈氣化罩，抵擋接下來的傷害。"
+    },
+    "t_leiyin": {
+      "name": "雷引術",
+      "price": 400,
+      "realmReq": 1,
+      "desc": "引天雷轟擊，威力驚人。"
+    },
+    "t_bingfeng": {
+      "name": "冰封千里",
+      "price": 420,
+      "realmReq": 1,
+      "desc": "寒氣所至，萬物冰封。"
+    },
+    "t_fengren": {
+      "name": "風刃連斬",
+      "price": 380,
+      "realmReq": 1,
+      "desc": "風刃如雨，連綿不絕。"
+    },
+    "t_wanjian": {
+      "name": "萬劍歸宗",
+      "price": 1200,
+      "realmReq": 2,
+      "desc": "萬劍齊發，劍修絕學。"
+    },
+    "t_lieyan": {
+      "name": "烈焰焚天",
+      "price": 1250,
+      "realmReq": 2,
+      "desc": "烈焰滔天，焚盡八荒。"
+    },
+    "t_shenguang": {
+      "name": "太乙神光",
+      "price": 1100,
+      "realmReq": 2,
+      "desc": "神光普照，生死人肉白骨。"
+    },
+    "t_hundun": {
+      "name": "混沌開天",
+      "price": 6000,
+      "realmReq": 4,
+      "desc": "混沌之力重演開天，毀天滅地。"
+    },
+    "t_jiuxiao": {
+      "name": "九霄神雷",
+      "price": 5500,
+      "realmReq": 4,
+      "desc": "九霄之上的神雷滅世。"
+    }
+  },
+  "staples": [
+    {
+      "refId": "pill_huichun",
+      "price": 116
+    },
+    {
+      "refId": "food_ganliang",
+      "price": 10
+    }
+  ],
+  "regionNames": {
+    "qingming": "青冥山脈",
+    "bibo": "碧波澤國",
+    "tianjing": "帝都天京",
+    "wanshoulin": "萬獸林",
+    "yanhuo": "炎火荒原",
+    "heifeng": "黑風嶺",
+    "xueyu": "雪域天山",
+    "yunmeng": "雲夢大澤",
+    "youming": "幽冥古戰場",
+    "longyuan": "龍淵海眼"
+  },
+  "wishCategories": [
+    {
+      "key": "cat:rare-pill",
+      "label": "稀有丹藥"
+    },
+    {
+      "key": "cat:technique",
+      "label": "功法"
+    },
+    {
+      "key": "cat:artifact",
+      "label": "法寶裝備"
+    },
+    {
+      "key": "cat:intel",
+      "label": "地區情報"
+    },
+    {
+      "key": "cat:material",
+      "label": "珍稀素材"
+    }
+  ],
+  "marketBucketMs": 900000,
+  "pricing": {
+    "staplePriceMul": 1.5,
+    "artifactPriceMul": 4,
+    "intelPriceMul": 3,
+    "samples": [
+      {
+        "basePrice": 10,
+        "buyPriceMul": 1.8,
+        "learnPriceMul": 4
+      },
+      {
+        "basePrice": 50,
+        "buyPriceMul": 2.6,
+        "learnPriceMul": 4
+      },
+      {
+        "basePrice": 100,
+        "buyPriceMul": 2.6,
+        "learnPriceMul": 4
+      },
+      {
+        "basePrice": 216,
+        "buyPriceMul": 3.6,
+        "learnPriceMul": 5
+      },
+      {
+        "basePrice": 500,
+        "buyPriceMul": 5,
+        "learnPriceMul": 6.5
+      },
+      {
+        "basePrice": 1000,
+        "buyPriceMul": 5,
+        "learnPriceMul": 6.5
+      },
+      {
+        "basePrice": 2000,
+        "buyPriceMul": 5,
+        "learnPriceMul": 8
+      },
+      {
+        "basePrice": 5000,
+        "buyPriceMul": 5,
+        "learnPriceMul": 8
+      },
+      {
+        "basePrice": 10000,
+        "buyPriceMul": 5,
+        "learnPriceMul": 8
+      },
+      {
+        "basePrice": 50000,
+        "buyPriceMul": 5,
+        "learnPriceMul": 8
+      }
+    ],
+    "formulas": {
+      "buyPriceMul": "function buyPriceMul(basePrice) {\n  if (basePrice <= 35)\n    return 1.8;\n  if (basePrice <= 120)\n    return 2.6;\n  if (basePrice <= 400)\n    return 3.6;\n  return 5;\n}",
+      "learnPriceMul": "function learnPriceMul(basePrice) {\n  if (basePrice <= 150)\n    return 4;\n  if (basePrice <= 450)\n    return 5;\n  if (basePrice <= 1300)\n    return 6.5;\n  return 8;\n}"
+    }
+  },
+  "facilityUnlockCost": {
+    "library": 3000,
+    "alchemy": 2400,
+    "smithy": 2400,
+    "garden": 1200,
+    "arena": 1800,
+    "disciples": 1200,
+    "tasks": 1800,
+    "secret": 4500
+  },
+  "facilityNames": {
+    "library": "藏經閣",
+    "alchemy": "丹房",
+    "smithy": "鐵匠鋪",
+    "garden": "藥園",
+    "arena": "演武場",
+    "disciples": "弟子堂",
+    "tasks": "任務堂",
+    "secret": "宗門秘境"
+  },
+  "facilityIds": [
+    "library",
+    "alchemy",
+    "smithy",
+    "garden",
+    "arena",
+    "disciples",
+    "tasks",
+    "secret"
+  ],
+  "sectFacilities": {
+    "qingyun": [
+      "library",
+      "smithy",
+      "arena",
+      "disciples",
+      "tasks",
+      "secret"
+    ],
+    "danxia": [
+      "library",
+      "alchemy",
+      "garden",
+      "disciples",
+      "tasks",
+      "secret"
+    ],
+    "xuantian": [
+      "library",
+      "alchemy",
+      "smithy",
+      "disciples",
+      "tasks",
+      "secret"
+    ],
+    "wanshou": [
+      "library",
+      "smithy",
+      "arena",
+      "disciples",
+      "tasks",
+      "secret"
+    ],
+    "tianji": [
+      "library",
+      "alchemy",
+      "disciples",
+      "tasks",
+      "secret"
+    ],
+    "alliance": [
+      "library",
+      "disciples",
+      "tasks"
+    ],
+    "founded": [
+      "library",
+      "alchemy",
+      "smithy",
+      "garden",
+      "arena",
+      "disciples",
+      "tasks",
+      "secret"
+    ]
+  },
+  "facilityRankTier": {
+    "library": 0,
+    "garden": 0,
+    "arena": 0,
+    "disciples": 0,
+    "tasks": 0,
+    "alchemy": 1,
+    "smithy": 1,
+    "secret": 2
+  },
+  "sectSpecialty": {
+    "qingyun": "arena",
+    "danxia": "alchemy",
+    "xuantian": "library",
+    "wanshou": "smithy",
+    "tianji": "library",
+    "alliance": "tasks"
+  },
+  "foundedInitialFacilities": [
+    "tasks",
+    "disciples"
+  ],
+  "formulas": {
+    "generateBucketListings": "function generateBucketListings(bucket) {\n  const boost = {}, prevBatches = [1, 2, 3, 4, 5, 6].map((back) => generateBatch(bucket - back, {}));\n  for (const region of Object.keys(REGION_NAMES)) {\n    let dry = 0;\n    for (const prev of prevBatches) {\n      if (prev.some((s) => s.region === region && (s.payload.rarity === \"\\u7A00\\u6709\" || s.payload.rarity === \"\\u73CD\\u7A00\")))\n        break;\n      dry++;\n    }\n    boost[region] = Math.min(2.2, 1 + dry * 0.3);\n  }\n  return generateBatch(bucket, boost);\n}",
+    "rarityLabel": "function rarityLabel(chance) {\n  if (chance >= 0.3)\n    return \"\\u5E38\\u898B\";\n  if (chance >= 0.15)\n    return \"\\u5C11\\u898B\";\n  if (chance >= 0.06)\n    return \"\\u7A00\\u6709\";\n  return \"\\u73CD\\u7A00\";\n}",
+    "playerMarkup": "function playerMarkup(state) {\n  if (str(state.birthplace) === \"royal\")\n    return 0.8;\n  if (str(state.sectId) === \"alliance\")\n    return 1;\n  return state.sectId ? 1.1 : 1.3;\n}",
+    "gateFor": "function gateFor(state, listing) {\n  const rep = num(state.reputation) + (str(state.birthplace) === \"royal\" ? 40 : 0), contrib = num(state.contribution);\n  if (listing.kind === \"item\") {\n    const gate = RARE_GATES[listing.refId];\n    if (gate && rep < gate.rep && contrib < gate.contrib)\n      return `\\u7A00\\u6709\\u8CA8\\u9700\\u8072\\u671B${gate.rep}\\u6216\\u8CA2\\u737B${gate.contrib}`;\n  }\n  if (listing.kind === \"technique\") {\n    const realmReq = num(listing.payload.realmReq);\n    if (num(state.realmIdx) < realmReq)\n      return \"\\u5883\\u754C\\u4E0D\\u8DB3\\uFF0C\\u5C1A\\u4E0D\\u80FD\\u4FEE\\u7FD2\";\n    const basePrice = num(listing.payload.basePrice);\n    if (basePrice >= 3000 && rep < 100 && contrib < 800)\n      return \"\\u9700\\u8072\\u671B100\\u6216\\u8CA2\\u737B800\";\n    if (basePrice >= 1000 && rep < 50 && contrib < 300)\n      return \"\\u9700\\u8072\\u671B50\\u6216\\u8CA2\\u737B300\";\n    if (basePrice >= 400 && rep < 20 && contrib < 100)\n      return \"\\u9700\\u8072\\u671B20\\u6216\\u8CA2\\u737B100\";\n    if ((Array.isArray(state.techniques) ? state.techniques : []).includes(listing.refId))\n      return \"\\u5DF2\\u5B78\\u5F97\\u6B64\\u529F\\u6CD5\";\n  }\n  if (listing.kind === \"artifact\") {\n    if ((Array.isArray(state.equipment) ? state.equipment : []).length >= 190)\n      return \"\\u80CC\\u5305\\u88DD\\u5099\\u5DF2\\u6EFF\";\n  }\n  return null;\n}"
+  }
+}

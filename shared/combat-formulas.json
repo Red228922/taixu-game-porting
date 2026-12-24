@@ -1,0 +1,473 @@
+{
+  "_meta": {
+    "project": "taixu-game",
+    "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+    "sourceSpaceVersion": "v43",
+    "exportVersion": "1.0.0",
+    "generatedAt": "2026-12-24",
+    "source": [
+      "client/src/game.ts",
+      "server/src/cultivation.ts",
+      "server/src/tribulation.ts",
+      "server/src/breakthrough.ts",
+      "server/src/duel.ts"
+    ],
+    "note": "戰鬥/衍生數值/渡劫公式函數原文與常數（Roblox 端依此重寫 Luau，數值精度不變）"
+  },
+  "clickMultipliers": [
+    1.8,
+    2.2,
+    3.2,
+    4.2,
+    5.2,
+    6.2,
+    7.2,
+    8,
+    8.6,
+    9
+  ],
+  "tribulationFormulas": {
+    "1": {
+      "version": 1,
+      "windows": {
+        "perfect": {
+          "early": -190,
+          "late": 90
+        },
+        "good": {
+          "normal": {
+            "early": -540,
+            "late": 190
+          },
+          "purple": {
+            "early": -420,
+            "late": 140
+          }
+        },
+        "partial": {
+          "early": -850,
+          "late": 320
+        }
+      },
+      "scores": {
+        "perfect": 1,
+        "good": 0.75,
+        "partial": 0.4
+      },
+      "performance": {
+        "ratioPivot": 0.55,
+        "mashTaxCap": 6
+      },
+      "weight": {
+        "normal": 1,
+        "purple": 1.5
+      },
+      "damageFraction": {
+        "missed": {
+          "normal": 0.04,
+          "purple": 0.065
+        },
+        "partial": {
+          "normal": 0.018,
+          "purple": 0.03
+        }
+      },
+      "liveHpFloor": 1,
+      "backlash": {
+        "crossRealm": {
+          "base": 0.18,
+          "slope": 0.35
+        },
+        "small": {
+          "base": 0.1,
+          "slope": 0.2
+        }
+      },
+      "failureHpFloorFraction": 0.12,
+      "death": {
+        "base": 3,
+        "perRealm": 2.2,
+        "heartDemonHigh": {
+          "at": 60,
+          "add": 5
+        },
+        "heartDemonMid": {
+          "at": 45,
+          "add": 3
+        },
+        "karmaHigh": {
+          "at": 40,
+          "add": 4
+        },
+        "karmaMid": {
+          "at": 25,
+          "add": 2
+        },
+        "hpLow": {
+          "below": 0.35,
+          "add": 6
+        },
+        "hpMid": {
+          "below": 0.6,
+          "add": 3
+        },
+        "tribBuffSub": 4,
+        "artifactSub": {
+          "treasure": 4,
+          "spirit": 2.5,
+          "plain": 1
+        },
+        "accessorySub": 1,
+        "companionSub": 2,
+        "weakRootAdd": 2,
+        "min": 1,
+        "maxBase": 32,
+        "missedPerBolt": 1.5,
+        "missedCap": 9,
+        "burnedLowBelow": 0.2,
+        "burnedLowAdd": 6,
+        "maxFinal": 45
+      }
+    },
+    "2": {
+      "version": 2,
+      "windows": {
+        "perfect": {
+          "early": -190,
+          "late": 90
+        },
+        "good": {
+          "normal": {
+            "early": -540,
+            "late": 190
+          },
+          "purple": {
+            "early": -420,
+            "late": 140
+          }
+        },
+        "partial": {
+          "early": -850,
+          "late": 320
+        }
+      },
+      "scores": {
+        "perfect": 1,
+        "good": 0.75,
+        "partial": 0.4
+      },
+      "performance": {
+        "ratioPivot": 0.55,
+        "mashTaxCap": 6
+      },
+      "weight": {
+        "normal": 1,
+        "purple": 1.5
+      },
+      "damageFraction": {
+        "missed": {
+          "normal": 0.1,
+          "purple": 0.16
+        },
+        "partial": {
+          "normal": 0.045,
+          "purple": 0.075
+        }
+      },
+      "liveHpFloor": 1,
+      "backlash": {
+        "crossRealm": {
+          "base": 0.26,
+          "slope": 0.48
+        },
+        "small": {
+          "base": 0.1,
+          "slope": 0.2
+        }
+      },
+      "failureHpFloorFraction": 0.12,
+      "death": {
+        "base": 3,
+        "perRealm": 2.2,
+        "heartDemonHigh": {
+          "at": 60,
+          "add": 5
+        },
+        "heartDemonMid": {
+          "at": 45,
+          "add": 3
+        },
+        "karmaHigh": {
+          "at": 40,
+          "add": 4
+        },
+        "karmaMid": {
+          "at": 25,
+          "add": 2
+        },
+        "hpLow": {
+          "below": 0.35,
+          "add": 6
+        },
+        "hpMid": {
+          "below": 0.6,
+          "add": 3
+        },
+        "tribBuffSub": 4,
+        "artifactSub": {
+          "treasure": 4,
+          "spirit": 2.5,
+          "plain": 1
+        },
+        "accessorySub": 1,
+        "companionSub": 2,
+        "weakRootAdd": 2,
+        "min": 1,
+        "maxBase": 32,
+        "missedPerBolt": 2.5,
+        "missedCap": 15,
+        "burnedLowBelow": 0.35,
+        "burnedLowAdd": 8,
+        "maxFinal": 55
+      }
+    },
+    "3": {
+      "version": 3,
+      "windows": {
+        "perfect": {
+          "early": -140,
+          "late": 60
+        },
+        "good": {
+          "normal": {
+            "early": -420,
+            "late": 140
+          },
+          "purple": {
+            "early": -320,
+            "late": 100
+          }
+        },
+        "partial": {
+          "early": -650,
+          "late": 220
+        }
+      },
+      "scores": {
+        "perfect": 1,
+        "good": 0.7,
+        "partial": 0.3
+      },
+      "performance": {
+        "ratioPivot": 0.6,
+        "mashTaxCap": 9
+      },
+      "weight": {
+        "normal": 1,
+        "purple": 1.5
+      },
+      "damageFraction": {
+        "missed": {
+          "normal": 0.16,
+          "purple": 0.26
+        },
+        "partial": {
+          "normal": 0.075,
+          "purple": 0.125
+        }
+      },
+      "liveHpFloor": 1,
+      "backlash": {
+        "crossRealm": {
+          "base": 0.34,
+          "slope": 0.62
+        },
+        "small": {
+          "base": 0.1,
+          "slope": 0.2
+        }
+      },
+      "failureHpFloorFraction": 0.12,
+      "death": {
+        "base": 3,
+        "perRealm": 2.2,
+        "heartDemonHigh": {
+          "at": 60,
+          "add": 5
+        },
+        "heartDemonMid": {
+          "at": 45,
+          "add": 3
+        },
+        "karmaHigh": {
+          "at": 40,
+          "add": 4
+        },
+        "karmaMid": {
+          "at": 25,
+          "add": 2
+        },
+        "hpLow": {
+          "below": 0.35,
+          "add": 6
+        },
+        "hpMid": {
+          "below": 0.6,
+          "add": 3
+        },
+        "tribBuffSub": 5,
+        "artifactSub": {
+          "treasure": 5,
+          "spirit": 3,
+          "plain": 1
+        },
+        "accessorySub": 1.5,
+        "companionSub": 3,
+        "weakRootAdd": 2,
+        "min": 1,
+        "maxBase": 32,
+        "missedPerBolt": 3.5,
+        "missedCap": 21,
+        "burnedLowBelow": 0.4,
+        "burnedLowAdd": 12,
+        "maxFinal": 65
+      }
+    },
+    "4": {
+      "version": 4,
+      "windows": {
+        "perfect": {
+          "early": -140,
+          "late": 60
+        },
+        "good": {
+          "normal": {
+            "early": -420,
+            "late": 140
+          },
+          "purple": {
+            "early": -320,
+            "late": 100
+          }
+        },
+        "partial": {
+          "early": -650,
+          "late": 220
+        }
+      },
+      "scores": {
+        "perfect": 1,
+        "good": 0.7,
+        "partial": 0.3
+      },
+      "performance": {
+        "ratioPivot": 0.6,
+        "mashTaxCap": 9
+      },
+      "weight": {
+        "normal": 1,
+        "purple": 1.5
+      },
+      "damageFraction": {
+        "missed": {
+          "normal": 0.16,
+          "purple": 0.26
+        },
+        "partial": {
+          "normal": 0.075,
+          "purple": 0.125
+        },
+        "good": {
+          "normal": 0.02,
+          "purple": 0.035
+        }
+      },
+      "liveHpFloor": 1,
+      "backlash": {
+        "crossRealm": {
+          "base": 0.34,
+          "slope": 0.62
+        },
+        "small": {
+          "base": 0.1,
+          "slope": 0.2
+        }
+      },
+      "failureHpFloorFraction": 0.12,
+      "death": {
+        "base": 3,
+        "perRealm": 2.2,
+        "heartDemonHigh": {
+          "at": 60,
+          "add": 5
+        },
+        "heartDemonMid": {
+          "at": 45,
+          "add": 3
+        },
+        "karmaHigh": {
+          "at": 40,
+          "add": 4
+        },
+        "karmaMid": {
+          "at": 25,
+          "add": 2
+        },
+        "hpLow": {
+          "below": 0.35,
+          "add": 6
+        },
+        "hpMid": {
+          "below": 0.6,
+          "add": 3
+        },
+        "tribBuffSub": 5,
+        "artifactSub": {
+          "treasure": 5,
+          "spirit": 3,
+          "plain": 1
+        },
+        "accessorySub": 1.5,
+        "companionSub": 3,
+        "weakRootAdd": 2,
+        "min": 1,
+        "maxBase": 32,
+        "missedPerBolt": 3.5,
+        "missedCap": 21,
+        "burnedLowBelow": 0.4,
+        "burnedLowAdd": 12,
+        "maxFinal": 65
+      }
+    }
+  },
+  "tribulationFormulaVersion": 4,
+  "duel": {
+    "inviteTtlMs": 600000,
+    "readyTtlMs": 90000,
+    "roundMs": 30000,
+    "gomokuMoveMs": 60000,
+    "gomokuGraceMs": 30000,
+    "pairRewardCooldownMs": 900000,
+    "maxItemUses": 2,
+    "gomokuRevealChance": 0.4,
+    "gomokuSize": 15
+  },
+  "formulas": {
+    "derived": "function derived(s, now = Date.now()) {\n  const root = ROOTS[s.root.name] ?? ROOTS[\"\\u4E09\\u9748\\u6839\"], phys = PHYSIQUES[s.physique.name] ?? PHYSIQUES[\"\\u51E1\\u9AD4\"], birth = BIRTHPLACES[s.birthplace] ?? BIRTHPLACES.rogue, sect = s.sectId ? SECTS[s.sectId] : void 0, xinfa = XINFAS.find((x) => x.id === s.xinfa), eq = equipBonus(s), secretMul = now < s.secretUntil ? 3 : 1, foundedMul = s.sectId === \"founded\" ? 1 + Math.min(0.25, Math.max(0, s.sectLevel - 1) * 0.03 + s.sectDisciples * 0.002) : 1, companionMul = s.daoCompanion ? 1.05 : 1, fragmentMul = s.techniqueFragment ? 1.08 : 1, codexMul = codexMilestone(s.codex).cultMul, rosterMul = discipleRosterMul(s.ownDisciples, s.sectId), afflictionMul = afflictionCultMul(s.affliction, now), cultRate = 3 * root.cult * phys.cult * birth.cult * (sect?.cult ?? 1) * foundedMul * companionMul * fragmentMul * codexMul * rosterMul * afflictionMul * (xinfa?.cult ?? 1) * (s.legacy?.cultMul ?? 1) * eq.cultMul * secretMul * Math.pow(2.1, s.realmIdx) * (1 + (s.layer - 1) * 0.12) * (1 + s.attrs.wu / 200), maxHp = Math.round(120 * Math.pow(2.15, s.realmIdx) * (1 + (s.layer - 1) * 0.1) * phys.hp * (xinfa?.hp ?? 1) * (1 + s.attrs.gen / 120) + eq.hp), maxMp = Math.round(60 * Math.pow(1.9, s.realmIdx) * (1 + s.attrs.wu / 100)), atk = Math.round(14 * Math.pow(2.05, s.realmIdx) * (1 + (s.layer - 1) * 0.1) * phys.atk * (xinfa?.atk ?? 1) * (1 + s.attrs.gen / 150) + eq.atk), power = Math.round(atk * 6 + maxHp * 1.2 + s.realmIdx * 500 + s.layer * 40);\n  return {\n    cultRate,\n    clickGain: clickGainFor(cultRate, s.realmIdx),\n    maxHp,\n    maxMp,\n    atk,\n    power,\n    luckMul: phys.luck * birth.luck * (1 + s.attrs.yun / 100) * (1 + Math.min(3, s.petBond || 0) * 0.05) * (s.legacy?.luckMul ?? 1) * codexMilestone(s.codex).luckMul * reputationStatus(s.reputation).luckMul,\n    lifespan: (REALMS[s.realmIdx] ?? REALMS[0]).lifespan,\n    normalMul: eq.normalMul,\n    skillMul: eq.skillMul,\n    artifactName: eq.artifactName,\n    artifactKind: eq.artifactKind\n  };\n}",
+    "equipBonus": "function equipBonus(s) {\n  let atk = 0, hp = 0, cultMul = 1, normalMul = 1, skillMul = 1, artifactName = null, artifactKind = null;\n  for (const slot of Object.keys(s.equipped)) {\n    const id = s.equipped[slot], eq = s.equipment.find((e) => e.id === id);\n    if (eq) {\n      const eff = effectiveEquipStats(eq, s.realmIdx);\n      atk += eff.atk;\n      hp += eff.hp;\n      cultMul *= eff.cultMul;\n      const kind = artifactKindOf(eq);\n      if (kind === \"normal\") {\n        normalMul = eff.kindMul;\n        artifactName = eq.name;\n        artifactKind = kind;\n      }\n      if (kind === \"skill\") {\n        skillMul = eff.kindMul;\n        artifactName = eq.name;\n        artifactKind = kind;\n      }\n    }\n  }\n  return { atk, hp, cultMul, normalMul, skillMul, artifactName, artifactKind };\n}",
+    "breakthroughChance": "function breakthroughChance(s) {\n  const crossRealm = s.layer >= 9, req = layerReq(s.realmIdx, s.layer), surplusBonus = surplusBonusFor(s.cultivation, req), rootMod = {\n    \"\\u96DC\\u9748\\u6839\": -6,\n    \"\\u56DB\\u9748\\u6839\": -3,\n    \"\\u4E09\\u9748\\u6839\": 0,\n    \"\\u96D9\\u9748\\u6839\": 4,\n    \"\\u5929\\u9748\\u6839\": 8,\n    \"\\u8B8A\\u7570\\u9748\\u6839\": 10,\n    \"\\u6DF7\\u6C8C\\u9748\\u6839\": 12\n  }, birth = BIRTHPLACES[s.birthplace], chance = (crossRealm ? 58 : 75) + surplusBonus + (rootMod[s.root.name] ?? 0) + Math.round(s.attrs.xin * 0.16 + s.attrs.gen * 0.05) - -heartDemonPenalty(s) - Math.round(s.karma * 0.18) + Math.round(crossRealm ? s.tribBuff : s.breakBuff) + (birth?.breakMod ?? 0) + (s.daoCompanion ? 2 : 0) - (s.techniqueFragment ? 3 : 0) + (s.root.name === \"\\u5929\\u9748\\u6839\" && s.realmIdx === 1 && crossRealm ? 14 : 0);\n  return Math.max(5, Math.min(97, Math.round(chance)));\n}",
+    "clickGainFor": "function clickGainFor(cultRate, realmIdx) {\n  return cultRate * clickMultiplier(realmIdx) + 2 + Math.min(4, Math.max(0, realmIdx));\n}",
+    "clickMultiplier": "function clickMultiplier(realmIdx) {\n  const idx = Math.max(0, Math.min(9, Math.floor(realmIdx) || 0));\n  return CLICK_MULTIPLIERS[idx] ?? 1.8;\n}",
+    "cultBucketCap": "function cultBucketCap(cultRate, realmIdx) {\n  return Math.max(1200, cultRate * clickMultiplier(realmIdx) * 140);\n}",
+    "enemyStatsFor": "function enemyStatsFor(args) {\n  const tier = Math.max(0, Math.min(9, Math.floor(args.tier) || 0)), ramp = tier === 0 ? 0.72 : tier === 1 ? 0.88 : 1, expectedDanger = [1, 2.5, 4, 5, 6, 7, 8, 8, 8, 8][tier] ?? 8, dangerFactor = 1 + (Math.max(1, Math.min(10, args.danger)) - expectedDanger) * 0.06, depth = Math.max(0, Math.min(12, args.depth)), scale = Math.max(0.5, Math.min(3, args.scale ?? 1)), atkScale = args.top ? 1 + (scale - 1) * 0.55 : scale, maxHp = Math.round(240 * Math.pow(2.05, tier) * ramp * dangerFactor * (1 + depth * 0.012) * scale), atk = Math.round(25.5 * Math.pow(2.15, tier) * ramp * dangerFactor * (1 + depth * 0.008) * atkScale * (args.atkMul ?? 1));\n  return { maxHp: Math.max(1, maxHp), atk: Math.max(1, atk) };\n}",
+    "fleeChanceFor": "function fleeChanceFor(args) {\n  const chance = 0.62 + Math.max(-3, Math.min(3, args.realmIdx - args.enemyTier)) * 0.09 + Math.max(0, Math.min(100, args.gen)) / 500 + Math.max(0, Math.min(100, args.yun)) / 600 - Math.max(0, Math.min(10, args.danger)) * 0.02 - (args.top ? 0.12 : 0) + Math.min(4, Math.max(0, args.attempts ?? 0)) * 0.06;\n  return Math.max(0.15, Math.min(0.92, chance));\n}",
+    "boltDamageFraction": "function boltDamageFraction(purple, outcome, version) {\n  const f = tribulationFormula(version).damageFraction;\n  if (outcome === \"missed\")\n    return purple ? f.missed.purple : f.missed.normal;\n  if (outcome === \"partial\")\n    return purple ? f.partial.purple : f.partial.normal;\n  if (outcome === \"good\" && f.good)\n    return purple ? f.good.purple : f.good.normal;\n  return 0;\n}",
+    "boltPressScore": "function boltPressScore(purple, deltaMs, version) {\n  const formula = tribulationFormula(version), w = formula.windows;\n  if (deltaMs >= w.perfect.early && deltaMs <= w.perfect.late)\n    return formula.scores.perfect;\n  const good = purple ? w.good.purple : w.good.normal;\n  if (deltaMs >= good.early && deltaMs <= good.late)\n    return formula.scores.good;\n  if (deltaMs >= w.partial.early && deltaMs <= w.partial.late)\n    return formula.scores.partial;\n  return 0;\n}",
+    "scoreTribulation": "function scoreTribulation(schedule, presses, maxModifier, version) {\n  const formula = tribulationFormula(version), sorted = [...presses].filter((p) => Number.isFinite(p)).sort((a, b) => a - b), claimed = new Set;\n  let weighted = 0, weightTotal = 0, perfect = 0, good = 0, partial = 0, missed = 0;\n  const perBolt = [];\n  for (const bolt of schedule) {\n    const w = bolt.purple ? formula.weight.purple : formula.weight.normal;\n    weightTotal += w;\n    const { outcome, score, pressIdx } = classifyBolt(bolt, sorted, claimed, version);\n    if (pressIdx >= 0)\n      claimed.add(pressIdx);\n    weighted += score * w;\n    if (outcome === \"perfect\")\n      perfect += 1;\n    else if (outcome === \"good\")\n      good += 1;\n    else if (outcome === \"partial\")\n      partial += 1;\n    else\n      missed += 1;\n    perBolt.push(outcome);\n  }\n  const ratio = weightTotal > 0 ? weighted / weightTotal : 0, extraPresses = Math.max(0, sorted.length - schedule.length), pivot = formula.performance.ratioPivot;\n  let modifier;\n  if (ratio >= pivot)\n    modifier = Math.round((ratio - pivot) / (1 - pivot) * maxModifier);\n  else\n    modifier = Math.round((ratio - pivot) / pivot * maxModifier);\n  modifier -= Math.min(formula.performance.mashTaxCap, extraPresses);\n  modifier = Math.max(-maxModifier, Math.min(maxModifier, modifier));\n  return { ratio, modifier, perfect, good, partial, missed, extraPresses, perBolt };\n}",
+    "deathChanceAfterBolts": "function deathChanceAfterBolts(baseRisk, missed, hpAfterDamage, maxHp, version) {\n  const d = tribulationFormula(version).death, chance = baseRisk + Math.min(d.missedCap, missed * d.missedPerBolt) + (hpAfterDamage < maxHp * d.burnedLowBelow ? d.burnedLowAdd : 0);\n  return Math.round(Math.min(d.maxFinal, chance) * 10) / 10;\n}",
+    "breakthroughBase": "function breakthroughBase(state) {\n  const realmIdx = Math.min(9, Math.max(0, Math.floor(num(state.realmIdx)))), layer = Math.min(9, Math.max(1, Math.floor(num(state.layer, 1)))), crossRealm = layer >= 9, req = layerReq(realmIdx, layer), attrs = state.attrs ?? {}, rootName = str(state.root?.name), birthplace = str(state.birthplace), heartDemon = num(state.heartDemon), karma = num(state.karma), surplusRatio = req > 0 ? Math.max(0, num(state.cultivation) / req - 1) : 0, surplusBonus = Math.min(8, Math.round(Math.log1p(surplusRatio * 3) * 5)), demonMul = DEMON_MUL[birthplace] ?? 1, demonPenalty = -Math.round(20 * (1 - Math.exp(-Math.max(0, Math.min(100, heartDemon)) / 50)) * demonMul), pillBuff = crossRealm ? num(state.tribBuff) : num(state.breakBuff), factors = [\n    { label: crossRealm ? \"\\u8DE8\\u5927\\u5883\\u754C\\u5929\\u52AB\\u57FA\\u790E\" : \"\\u5C0F\\u5883\\u754C\\u7A81\\u7834\\u57FA\\u790E\", value: crossRealm ? 58 : 75 },\n    {\n      label: surplusRatio > 0 ? `\\u4FEE\\u70BA\\u76C8\\u9918\\uFF08${(1 + surplusRatio).toFixed(2)} \\u500D\\u9700\\u6C42\\uFF0C\\u9748\\u6C23\\u5145\\u6C9B\\uFF09` : \"\\u4FEE\\u70BA\\u525B\\u5713\\u6EFF\\uFF08\\u9748\\u6C23\\u672A\\u76C8\\uFF09\",\n      value: surplusBonus\n    },\n    { label: `\\u9748\\u6839\\u30FB${rootName || \"\\u4E09\\u9748\\u6839\"}`, value: ROOT_MOD[rootName] ?? 0 },\n    { label: \"\\u5FC3\\u6027\\u8207\\u6839\\u9AA8\", value: Math.round(num(attrs.xin) * 0.16 + num(attrs.gen) * 0.05) },\n    {\n      label: birthplace === \"royal\" ? `\\u5FC3\\u9B54 ${Math.round(heartDemon)}\\uFF0F100\\uFF08\\u7687\\u65CF\\u5FC3\\u9B54\\u95DC +30%\\uFF0C\\u5F71\\u97FF\\u6709\\u4E0A\\u9650\\uFF09` : `\\u5FC3\\u9B54 ${Math.round(heartDemon)}\\uFF0F100\\uFF08\\u5F71\\u97FF\\u6709\\u4E0A\\u9650\\uFF0C\\u975C\\u4FEE\\u53EF\\u6D88\\u9000\\uFF09`,\n      value: demonPenalty\n    },\n    { label: `\\u696D\\u969C ${Math.round(karma)}`, value: -Math.round(karma * 0.18) },\n    { label: crossRealm ? \"\\u8B77\\u52AB\\u4E39\\u52A0\\u6301\" : \"\\u7834\\u5883\\u4E39\\u52A0\\u6301\", value: Math.round(pillBuff) },\n    { label: \"\\u51FA\\u8EAB\\u5FC3\\u5883\", value: BIRTH_MOD[birthplace] ?? 0 }\n  ];\n  if (rootName === \"\\u5929\\u9748\\u6839\" && realmIdx === 1 && crossRealm)\n    factors.push({ label: \"\\u5929\\u9748\\u6839\\u7D50\\u4E39\\u7121\\u74F6\\u9838\", value: 14 });\n  if (state.daoCompanion === !0)\n    factors.push({ label: \"\\u9053\\u4FB6\\u8B77\\u6CD5\", value: 2 });\n  if (state.techniqueFragment === !0)\n    factors.push({ label: \"\\u529F\\u6CD5\\u6B98\\u9801\\u6839\\u57FA\\u4E0D\\u7A69\", value: -3 });\n  const raw = factors.reduce((sum, f) => sum + f.value, 0);\n  return {\n    baseChance: Math.max(5, Math.min(97, Math.round(raw))),\n    crossRealm,\n    req,\n    factors,\n    maxModifier: crossRealm ? 20 : 0,\n    deathChance: deathRisk(state, crossRealm)\n  };\n}",
+    "deathRisk": "function deathRisk(state, crossRealm, now = Date.now(), hpRatioOverride, formulaVersion, heartDemonOverride) {\n  if (!crossRealm)\n    return 0;\n  const d = derivedServer(state, now), equipment = Array.isArray(state.equipment) ? state.equipment : [], equipped = state.equipped ?? {}, artifact = equipment.find((e) => e.id === equipped.artifact && e.slot === \"artifact\");\n  return deathRiskPercent({\n    realmIdx: Math.min(9, Math.max(0, Math.floor(num(state.realmIdx)))),\n    heartDemon: heartDemonOverride ?? num(state.heartDemon),\n    karma: num(state.karma),\n    hpRatio: hpRatioOverride ?? (d.maxHp > 0 ? num(state.hp, d.maxHp) / d.maxHp : 1),\n    tribBuff: num(state.tribBuff),\n    artifactGrade: artifact ? str(artifact.grade) : null,\n    hasAccessory: equipment.some((e) => e.id === equipped.accessory && e.slot === \"accessory\"),\n    daoCompanion: state.daoCompanion === !0,\n    rootName: str(state.root?.name)\n  }, formulaVersion);\n}",
+    "resolveDuelRound": "function resolveDuelRound(state, moveA, moveB, round, rand = Math.random) {\n  const lines = [], sides = [\n    { f: state.a, foe: state.b, move: moveA, key: \"a\" },\n    { f: state.b, foe: state.a, move: moveB, key: \"b\" }\n  ], damageTo = { a: 0, b: 0 };\n  for (const { f, move, key } of sides) {\n    const foeKey = key === \"a\" ? \"b\" : \"a\";\n    if (move.kind === \"attack\") {\n      const crit = rand() < f.critRate, dmg = Math.round(f.atk * f.normalMul * (0.85 + rand() * 0.35) * (crit ? 1.8 : 1));\n      damageTo[foeKey] += dmg;\n      f.mp = Math.min(f.maxMp, f.mp + 6);\n      lines.push(`${f.name}\\u666E\\u901A\\u653B\\u64CA${crit ? \"\\u66B4\\u64CA\\uFF01\" : \"\"}\\uFF0C\\u9020\\u6210 ${fmtN(dmg)} \\u50B7\\u5BB3\\uFF0C\\u9748\\u529B+6\\u3002`);\n    } else if (move.kind === \"skill\") {\n      const tech = DUEL_TECHNIQUES[move.skillId];\n      f.mp = Math.max(0, f.mp - tech.mp);\n      if (tech.cd > 0)\n        f.cds[tech.id] = tech.cd;\n      if (tech.effect === \"heal\") {\n        const heal = Math.round(f.maxHp * effectivePower(tech, f.realmIdx ?? 0));\n        f.hp = Math.min(f.maxHp, f.hp + heal);\n        lines.push(`${f.name}\\u65BD\\u5C55${tech.name}\\uFF0C\\u6062\\u5FA9\\u6C23\\u8840 ${fmtN(heal)}\\u3002`);\n      } else if (tech.effect === \"shield\") {\n        const gain = Math.round(f.maxHp * effectivePower(tech, f.realmIdx ?? 0));\n        f.shield += gain;\n        lines.push(`${f.name}\\u65BD\\u5C55${tech.name}\\uFF0C\\u8B77\\u7F69 +${fmtN(gain)}\\u3002`);\n      } else {\n        const crit = rand() < f.critRate, dmg = Math.round(f.atk * effectivePower(tech, f.realmIdx ?? 0) * f.skillMul * (0.85 + rand() * 0.35) * (crit ? 1.8 : 1));\n        damageTo[foeKey] += dmg;\n        lines.push(`${f.name}\\u65BD\\u5C55${tech.name}${crit ? \"\\u66B4\\u64CA\\uFF01\" : \"\"}\\uFF0C\\u9020\\u6210 ${fmtN(dmg)} \\u50B7\\u5BB3\\u3002`);\n        if (tech.effect === \"dot\") {\n          const foe = key === \"a\" ? state.b : state.a;\n          foe.dot = Math.round(f.atk * 0.35 * effectivePower(tech, f.realmIdx ?? 0) * f.skillMul);\n          foe.dotRounds = 3;\n          lines.push(`${tech.name}\\u7684\\u9918\\u52C1\\u7E8F\\u4F4F${foe.name}\\uFF0C\\u6BCF\\u56DE\\u5408\\u53D7\\u50B7 ${fmtN(foe.dot)}\\uFF083 \\u56DE\\u5408\\uFF09\\u3002`);\n        }\n      }\n    } else if (move.kind === \"item\") {\n      const item = DUEL_ITEMS[move.itemId];\n      f.items[move.itemId] = Math.max(0, (f.items[move.itemId] ?? 0) - 1);\n      f.itemUses += 1;\n      const parts = [];\n      if (item.hpFrac) {\n        const heal = Math.round(f.maxHp * item.hpFrac);\n        f.hp = Math.min(f.maxHp, f.hp + heal);\n        parts.push(`\\u6C23\\u8840+${fmtN(heal)}`);\n      }\n      if (item.hpFlat) {\n        f.hp = Math.min(f.maxHp, f.hp + item.hpFlat);\n        parts.push(`\\u6C23\\u8840+${item.hpFlat}`);\n      }\n      if (item.mpFrac) {\n        const gain = Math.round(f.maxMp * item.mpFrac);\n        f.mp = Math.min(f.maxMp, f.mp + gain);\n        parts.push(`\\u9748\\u529B+${fmtN(gain)}`);\n      }\n      lines.push(`${f.name}\\u670D\\u7528${item.name}\\uFF0C${parts.join(\"\\u3001\")}\\u3002`);\n    }\n  }\n  for (const { f, key } of sides) {\n    const raw = damageTo[key];\n    if (raw > 0) {\n      const absorbed = Math.min(f.shield, raw);\n      f.shield = Math.max(0, f.shield - raw);\n      f.hp -= raw - absorbed;\n      if (absorbed > 0)\n        lines.push(`${f.name}\\u8B77\\u7F69\\u62B5\\u64CB ${fmtN(absorbed)} \\u50B7\\u5BB3\\u3002`);\n    }\n    if (f.dotRounds > 0 && f.dot > 0 && f.hp > 0) {\n      f.hp -= f.dot;\n      f.dotRounds -= 1;\n      lines.push(`\\u85E4\\u8513\\u6301\\u7E8C\\u7E8F\\u7E5E\\uFF0C${f.name}\\u53D7\\u50B7 ${fmtN(f.dot)}\\u3002`);\n      if (f.dotRounds <= 0)\n        f.dot = 0;\n    }\n  }\n  const aDown = state.a.hp <= 0, bDown = state.b.hp <= 0;\n  state.a.hp = Math.max(0, state.a.hp);\n  state.b.hp = Math.max(0, state.b.hp);\n  for (const { f, move } of sides)\n    for (const k of Object.keys(f.cds)) {\n      if (move.kind === \"skill\" && move.skillId === k)\n        continue;\n      f.cds[k] = Math.max(0, (f.cds[k] ?? 0) - 1);\n    }\n  let winner = null;\n  if (aDown && bDown)\n    winner = \"draw\";\n  else if (aDown)\n    winner = \"b\";\n  else if (bDown)\n    winner = \"a\";\n  if (!winner) {\n    for (const { f } of sides) {\n      f.hp = Math.min(f.maxHp, f.hp + f.maxHp * 0.005);\n      f.mp = Math.min(f.maxMp, f.mp + f.maxMp * 0.015);\n    }\n    lines.push(`\\u7B2C ${round} \\u56DE\\u5408\\u7D50\\u675F\\u8ABF\\u606F\\uFF1A\\u96D9\\u65B9\\u6C23\\u8840+0.5%\\u4E0A\\u9650\\u3001\\u9748\\u529B+1.5%\\u4E0A\\u9650\\u3002`);\n  }\n  state.log = [...lines.reverse(), ...state.log].slice(0, 40);\n  return { winner, lines };\n}",
+    "fighterFromState": "function fighterFromState(playerId, clean) {\n  const d = derivedServer(clean), summary = summaryFromState(clean), equipment = Array.isArray(clean.equipment) ? clean.equipment : [], equipped = clean.equipped ?? {};\n  let normalMul = 1, skillMul = 1, artifactName = \"\";\n  for (const slot of [\"weapon\", \"armor\", \"accessory\", \"artifact\"]) {\n    const eq = equipment.find((e) => e.id === equipped[slot] && e.slot === slot);\n    if (!eq)\n      continue;\n    const kind = artifactKindOf({\n      slot,\n      grade: str(eq.grade),\n      atk: num(eq.atk),\n      hp: num(eq.hp),\n      cultMul: num(eq.cultMul, 1),\n      realmReq: num(eq.realmReq),\n      defId: str(eq.defId),\n      name: str(eq.name),\n      kind: str(eq.kind),\n      id: str(eq.id)\n    });\n    if (!kind)\n      continue;\n    const eff = effectiveEquipStats({\n      slot,\n      grade: str(eq.grade),\n      atk: num(eq.atk),\n      hp: num(eq.hp),\n      cultMul: num(eq.cultMul, 1),\n      realmReq: num(eq.realmReq),\n      defId: str(eq.defId),\n      name: str(eq.name)\n    }, d.realmIdx);\n    if (kind === \"normal\")\n      normalMul = eff.kindMul;\n    else\n      skillMul = eff.kindMul;\n    artifactName = str(eq.name);\n  }\n  const attrs = clean.attrs ?? {}, itemsRaw = clean.items ?? {}, items = {};\n  for (const id of Object.keys(DUEL_ITEMS)) {\n    const n = Math.min(DUEL_MAX_ITEM_USES, Math.max(0, Math.floor(num(itemsRaw[id]))));\n    if (n > 0)\n      items[id] = n;\n  }\n  const skillsRaw = Array.isArray(clean.skills) ? clean.skills : [];\n  return {\n    playerId,\n    name: summary.displayName,\n    realmLabel: summary.realmLabel,\n    realmScore: summary.realmScore,\n    realmIdx: d.realmIdx,\n    rootGrade: summary.rootGrade,\n    physiqueName: summary.physiqueName,\n    maxHp: d.maxHp,\n    maxMp: d.maxMp,\n    hp: d.maxHp,\n    mp: d.maxMp,\n    atk: d.atk,\n    normalMul,\n    skillMul,\n    artifactName,\n    critRate: 0.12 + Math.min(100, Math.max(0, num(attrs.yun))) / 600,\n    skills: [0, 1, 2, 3].map((i) => {\n      const t = skillsRaw[i];\n      return typeof t === \"string\" && DUEL_TECHNIQUES[t] ? t : null;\n    }),\n    cds: {},\n    shield: 0,\n    dot: 0,\n    dotRounds: 0,\n    items,\n    itemUses: 0\n  };\n}"
+  }
+}

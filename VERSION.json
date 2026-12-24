@@ -1,0 +1,11 @@
+{
+  "project": "taixu-game-porting",
+  "name": "太虛問道錄",
+  "sourceSpaceSlug": "xiu-xian-fang-zhi-you-xi",
+  "sourceSpaceVersion": "v43",
+  "syncVersion": "1.0.0-porting",
+  "date": "2026-12-24",
+  "status": "sanitized-snapshot-pending-review",
+  "fileCount": 78,
+  "notes": "清理版移植快照，不繼承私人 repo 歷史；排除清單見 EXCLUDED.md。等待人工確認後才可設為 Public。"
+}

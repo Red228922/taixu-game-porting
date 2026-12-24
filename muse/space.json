@@ -1,0 +1,8 @@
+{
+  "description": "《太虛問道錄》：放置修煉、歷練機緣、宗門經營與輪迴轉世的修仙遊戲，含境界、靈根體質、裝備法寶、排行榜與英靈榜。",
+  "entry": "client/dist/index.html",
+  "name": "太虛問道錄",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "xiu-xian-fang-zhi-you-xi"
+}

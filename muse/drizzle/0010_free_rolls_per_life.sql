@@ -1,0 +1,1 @@
+ALTER TABLE players ADD COLUMN free_rolls_for_life INTEGER NOT NULL DEFAULT 0;

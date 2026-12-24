@@ -1,0 +1,1 @@
+ALTER TABLE players ADD COLUMN codex_json TEXT NOT NULL DEFAULT '{}';
